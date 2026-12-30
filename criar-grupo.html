@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Criar grupo • Meru</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="criar-grupo.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<script src="carregando.js"></script>
+<script src="mais.js?v=37"></script>
+<header>
+    <a href="chat.html" aria-label="Voltar">‹</a>
+    <h1>Novo grupo</h1>
+</header>
+
+<main>
+    <label id="foto" class="entrada">
+        <span id="fotoTexto"><b>＋</b>Foto do grupo</span>
+        <input type="file" id="imagem" accept="image/*" hidden>
+    </label>
+
+    <div class="card entrada">
+        <label for="nome">Nome do grupo</label>
+        <input id="nome" placeholder="Ex.: Amigos da escola" maxlength="40">
+
+        <label for="descricao">Descrição <small>(opcional)</small></label>
+        <textarea id="descricao" placeholder="Sobre o que é o grupo?" rows="3" maxlength="200"></textarea>
+    </div>
+
+    <div class="card entrada">
+        <label for="link">Link do grupo</label>
+        <input id="link" readonly>
+    </div>
+
+    <button id="criar" class="entrada" disabled>Criar grupo</button>
+    <p id="aviso" role="status"></p>
+</main>
+
+<script type="module" src="criar-grupo.js"></script>
+</body>
+</html>

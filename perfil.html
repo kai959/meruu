@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil • Meru</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="perfil.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<script src="carregando.js"></script>
+<script src="mais.js?v=37"></script>
+<header>
+    <button id="voltar" aria-label="Voltar">‹</button>
+    <h1>Perfil</h1>
+    <button id="menuBotao" aria-label="Menu">☰</button>
+</header>
+
+<main>
+    <button id="banner">Adicionar banner</button>
+    <button id="avatar" aria-label="Foto de perfil"></button>
+    <section>
+        <h2 id="nome">Carregando...</h2>
+        <span id="usuario"></span>
+        <p id="bio"></p>
+        <div id="numeros">
+            <p><b id="seguindo">0</b>Seguindo</p>
+            <p><b id="seguidores">0</b>Seguidores</p>
+            <p><b id="curtidas">0</b>Curtidas</p>
+        </div>
+        <small><span id="total">0</span> publicações</small>
+    </section>
+    <div id="grade"></div>
+    <p id="estado" hidden></p>
+</main>
+
+<div id="menu">
+    <nav>
+        <button id="editar-senha">Editar senha</button>
+        <button id="editar-email">Editar e-mail</button>
+        <button id="trocar">Trocar de conta</button>
+        <button id="sair">Sair</button>
+    </nav>
+</div>
+
+<div id="opcoes" class="folha" hidden>
+    <div>
+        <button id="novaFoto">Escolher nova foto</button>
+        <button id="editarAtual">Editar foto atual</button>
+        <button>Cancelar</button>
+    </div>
+</div>
+
+<div id="contaTela" class="folha" hidden>
+    <form id="conta">
+        <h2 id="contaTitulo"></h2>
+        <input id="atual" type="password" placeholder="Senha atual" required>
+        <input id="novo" required minlength="6">
+        <p id="aviso"></p>
+        <button id="salvarConta">Salvar</button>
+        <button type="button" id="cancelarConta">Fechar</button>
+    </form>
+</div>
+
+<div id="editor" hidden>
+    <header>
+        <button id="fecharEditor" aria-label="Fechar">×</button>
+        <h1>Editar foto</h1>
+        <button id="aplicar">Aplicar</button>
+    </header>
+    <div id="moldura"><canvas id="tela" width="600" height="600"></canvas></div>
+    <p>Arraste para mover. Use dois dedos para dar zoom e girar.</p>
+</div>
+
+<div id="visor" hidden>
+    <button id="fechar" aria-label="Fechar">×</button>
+    <div id="visorConteudo"></div>
+</div>
+
+<input type="file" id="arquivoFoto" accept="image/*" hidden>
+<input type="file" id="arquivoBanner" accept="image/*" hidden>
+<script src="push.js"></script>
+<script type="module" src="perfil.js?v=31"></script>
+<script type="module" src="social.js?v=40"></script>
+<script type="module" src="selos.js"></script>
+<script src="verfoto.js"></script>
+<script src="links.js"></script>
+<script type="module" src="seguidores.js"></script>
+<script src="videos.js"></script>
+</body>
+</html>

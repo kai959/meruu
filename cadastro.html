@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script>
+        document.documentElement.classList.add("meru-loading");
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <title>Meru — Criar conta</title>
+
+    <link rel="stylesheet" href="cadastro.css">
+<link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+<script src="carregando.js"></script>
+<script src="mais.js?v=37"></script>
+
+<main class="container">
+
+    <header class="brand">
+        <div class="brand-symbol">m.</div>
+        <h1>meru<span>.</span></h1>
+        <p>SUA COMUNIDADE ESTÁ AQUI</p>
+    </header>
+
+    <section class="card">
+
+        <div class="progress">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="step-info">
+            <span id="step-number">ETAPA 1 DE 4</span>
+            <span id="step-percent">25%</span>
+        </div>
+
+        <form id="signup-form" novalidate>
+
+            <!-- ETAPA 1 -->
+            <section class="step active" data-step="1">
+
+                <div class="welcome-label">
+                    <span class="status-dot"></span>
+                    CRIANDO SUA CONTA
+                </div>
+
+                <h2>Vamos começar.</h2>
+                <p>Qual é o seu endereço de e-mail?</p>
+
+                <label for="email">E-mail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="seuemail@exemplo.com"
+                    autocomplete="email"
+                    required
+                >
+
+            </section>
+
+            <!-- ETAPA 2 -->
+            <section class="step" data-step="2">
+
+                <div class="welcome-label">
+                    <span class="status-dot"></span>
+                    SEGURANÇA DA CONTA
+                </div>
+
+                <h2>Crie sua senha.</h2>
+                <p>Escolha uma senha para proteger sua conta.</p>
+
+                <label for="password">Senha</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Mínimo de 6 caracteres"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                >
+
+                <label for="confirm-password">Confirmar senha</label>
+
+                <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Digite a senha novamente"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </section>
+
+            <!-- ETAPA 3 -->
+            <section class="step" data-step="3">
+
+                <div class="welcome-label">
+                    <span class="status-dot"></span>
+                    SUA IDENTIDADE
+                </div>
+
+                <h2>Como vão te conhecer?</h2>
+                <p>Escolha seu nome e seu identificador no Meru.</p>
+
+                <label for="display-name">Nome de usuário</label>
+
+                <input
+                    type="text"
+                    id="display-name"
+                    placeholder="Como você quer ser chamado?"
+                    maxlength="30"
+                    autocomplete="nickname"
+                    required
+                >
+
+                <label for="username">@ Nome de usuário exclusivo</label>
+
+                <div class="username-wrapper">
+                    <span>@</span>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="seuusuario"
+                        maxlength="20"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <small>
+                    De 3 a 20 caracteres: letras, números, ponto e underline.
+                </small>
+
+            </section>
+
+            <!-- ETAPA 4 -->
+            <section class="step" data-step="4">
+
+                <div class="welcome-label">
+                    <span class="status-dot"></span>
+                    QUASE LÁ
+                </div>
+
+                <h2>Quando você nasceu?</h2>
+                <p>Sua data de nascimento não será exibida publicamente.</p>
+
+                <label for="birthdate">Data de nascimento</label>
+
+                <input
+                    type="date"
+                    id="birthdate"
+                    required
+                >
+
+                <div class="privacy-note">
+                    <span>🔒</span>
+                    <p>
+                        Essa informação será mantida privada na sua conta.
+                    </p>
+                </div>
+
+            </section>
+
+            <p id="message" class="message" role="status"></p>
+
+            <div class="actions">
+
+                <button
+                    type="button"
+                    id="back-button"
+                    class="back-button"
+                    hidden
+                >
+                    Voltar
+                </button>
+
+                <button
+                    type="button"
+                    id="next-button"
+                    class="next-button"
+                >
+                    Continuar
+                    <span>→</span>
+                </button>
+
+                <button
+                    type="submit"
+                    id="finish-button"
+                    class="next-button"
+                    hidden
+                >
+                    Criar minha conta
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="login-link">
+            Já tem uma conta?
+            <a href="index.html">Entrar</a>
+        </div>
+
+    </section>
+
+    <footer>MERU © 2026</footer>
+
+</main>
+
+<script type="module" src="cadastro.js"></script>
+
+</body>
+</html>

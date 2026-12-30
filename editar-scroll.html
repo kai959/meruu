@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>Editar Scroll • Meru</title>
+    <link rel="stylesheet" href="editar-scroll.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<script src="carregando.js"></script>
+<script src="mais.js?v=37"></script>
+    <header><button type="button" id="voltar" aria-label="Voltar">‹</button><h1>Editar Scroll</h1><button type="button" id="avancar" class="roxo" disabled>Avançar</button></header>
+    <video id="video" playsinline loop></video>
+    <section id="editor">
+        <label>Início <span id="t-inicio">0.0s</span><input type="range" id="inicio" step="0.1" min="0" value="0"></label>
+        <label>Fim <span id="t-fim">0.0s</span><input type="range" id="fim" step="0.1" min="0"></label>
+        <div id="filtros"></div>
+    </section>
+    <form id="dados" hidden>
+        <input id="nome" maxlength="80" placeholder="Nome do vídeo" required>
+        <textarea id="descricao" maxlength="1500" rows="4" placeholder="Descrição (opcional)"></textarea>
+        <button class="roxo" id="postar">Postar</button>
+    </form>
+    <p id="status" role="status"></p>
+    <script src="push.js"></script>
+<script type="module" src="editar-scroll.js"></script>
+</body>
+</html>

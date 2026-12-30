@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:wght@800&display=swap');
+/* visual de aplicativo, comum a todas as páginas */
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,Roboto,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+input,textarea{-webkit-user-select:text;user-select:text;border-radius:16px!important;outline:none}
+input:focus,textarea:focus{box-shadow:0 0 0 2px #8b5cf6}
+button{border-radius:14px;cursor:pointer;transition:transform .12s,filter .12s}
+button:active{transform:scale(.94);filter:brightness(1.15)}
+a{text-decoration:none}
+::-webkit-scrollbar{display:none}
+img{-webkit-user-drag:none}
+.post-card{border-radius:22px!important;box-shadow:0 6px 24px #0003;overflow:hidden}
+.message-bubble{border-radius:20px!important;box-shadow:0 1px 3px #0002}
+.so-figurinha{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+.citacao{border-left:3px solid #c4b5fd;background:#0003;border-radius:8px;padding:5px 9px;margin-bottom:6px;font-size:12px;max-height:44px;overflow:hidden}
+.citacao b{display:block}
+.message-row{touch-action:pan-y;transition:transform .15s}
+.liked,.liked *{color:#8b5cf6!important;fill:#8b5cf6!important}
+.icone{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;vertical-align:middle}
+.meru-tela{background:linear-gradient(#221a3a,#100d19)!important;animation:subir .2s ease-out}
+.meru-tela h2{margin:8px 0 18px}
+.meru-tela input[type=file]{width:90%;padding:22px 10px;border:2px dashed #8b5cf6;color:#fff}
+.meru-tela input[type=file]::file-selector-button{padding:10px 16px;border:0;border-radius:12px;background:#8b5cf6;color:#fff}
+@keyframes subir{from{transform:translateY(30px);opacity:0}}
+
+/* Sistema de movimento e superfícies do Meru */
+:root { --meru-motion:cubic-bezier(.2,.75,.25,1); }
+html { scroll-behavior:smooth; }
+body { animation:meruPageIn .28s var(--meru-motion) both; }
+@keyframes meruPageIn { from { opacity:0; } to { opacity:1; } }
+button,a,.post-card,.message-bubble,.conversation-item { -webkit-tap-highlight-color:transparent; }
+button,a { transition:transform .18s var(--meru-motion),background-color .18s ease,opacity .18s ease,filter .18s ease; }
+button:active { transform:scale(.965); }
+input,textarea,[contenteditable="true"] { transition:border-color .2s ease,box-shadow .2s ease; }
+.modal,.modal-overlay,.meru-tela,.sheet,.menu-popup { animation:meruOverlayIn .22s var(--meru-motion) both; }
+@keyframes meruOverlayIn { from { opacity:0; transform:translateY(12px) scale(.985); } to { opacity:1; transform:none; } }
+.post-card { transition:transform .22s var(--meru-motion),box-shadow .22s ease; }
+.post-card:active { transform:scale(.992); }
+@media (prefers-reduced-motion:reduce) {
+ *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+}
+
+
+/* ===== MERU: novo visual ===== */
+:root:root{--background:#000;--surface:#121214;--surface-light:#1d1d21;--surface-hover:#1d1d21;--border:#232327;--text:#fafafa;--muted:#8b8b93;--secondary:#8b8b93;--accent:#9d7bff;--accent-strong:#8257ff;--accent-soft:rgba(157,123,255,.16)}
+html:root,html body{background-color:#000;color:var(--text)}
+body,button,input,textarea{font-family:'Manrope',sans-serif}
+body .logo{font-family:'DM Sans',sans-serif}
+body .header,body .chat-header,body .chat-screen-header,body .profile-header,body>header{background:#000;border-bottom:1px solid var(--border)}
+body .bottom-navigation{left:0;right:0;bottom:0;max-width:none;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#000;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none}
+body .nav-button.active{background:none;color:var(--text)}
+body .nav-button.active svg{stroke-width:2.6}
+body .nav-button.create-button{max-width:52px;height:36px;border-radius:12px;background:var(--accent);color:#000}
+body .section-heading h2,body .feed-heading h2{font-size:24px;font-weight:800}
+body .section-heading p,body .feed-heading p{display:none}
+body .friend-avatar{width:68px;height:68px;border:2px solid var(--accent);padding:3px;background:#000}
+body .feed-divider{height:1px;border:0;background:var(--border)}
+body .posts:not(.tela-cheia){gap:0;padding:0}
+body .post-card{background:#000;border:0;border-bottom:1px solid var(--border);border-radius:0;margin:0;padding:18px 16px}
+body .post-avatar{width:44px;height:44px;overflow:hidden;background:var(--surface-light);color:var(--accent)}
+body .post-author-name{font-size:15px;font-weight:800}
+body .post-card-text{font-size:15px}
+body .post-image,body .scroll-video{border-radius:18px}
+body .post-interactions{border:0;padding-top:0}
+body .post-action{min-height:38px;font-weight:700}
+body .explore-search,body .search-box,body .chat-search,body .comment-input,body .chat-message-input{background:var(--surface);border:0;border-radius:14px}
+body .login-button,body .next-button,body .publish-button,body .comment-send,body #criar,body #aplicar,body .folha #salvarConta,body .roxo{background:var(--text);color:#000;border:0;border-radius:14px;font-weight:800}
+body .chat-send-button{background:var(--accent);color:#000;border-radius:50%}
+body .login-card,body .container>.card,body .post-composer,body .group-card,body main>.card{background:#000;border:0;box-shadow:none}
+body .input-wrapper input,body .step input,body .username-wrapper,body .post-composer .mention-editor{background-color:var(--surface);border:1px solid var(--border);border-radius:14px}
+body .conversation-item{border-radius:0;border-bottom:1px solid var(--border);padding-top:14px;padding-bottom:14px}
+body .message-bubble{background:var(--surface-light);border-radius:22px}
+body .own-message .message-bubble{background:var(--accent-strong);color:#fff;border-radius:22px}
+body .profile-banner,body #banner{border-radius:0;background-color:var(--surface)}
+body .profile-avatar,body #avatar{border-radius:50%;border:4px solid #000;cursor:pointer}
+body .profile-name{font-size:24px;font-weight:800}
+body .profile-posts-grid,body #grade{gap:2px}
+body .profile-post,body #grade .post{border-radius:0}
+body .folha>*,body .report-card,body .meru-confirm-box,body .notif-panel,body .post-menu,body .profile-menu,body .comments-panel.sheet-open,body .comments-panel.sheet-open .comment-form,body .meru-toast{background-color:var(--surface);border-color:var(--border)}
+.meru-link,.post-mention,.c-mencao{color:#9d7bff!important;font-weight:700;cursor:pointer}
+.comment-item>div[style],.post-avatar,.post-author-name,.comment-author,.tc-autor{cursor:pointer}
