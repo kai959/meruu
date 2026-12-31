@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --background: #19191f;
-    --surface: #222229;
-    --surface-hover: #2b2b34;
-    --border: #303039;
+    --background: #121212;
+    --surface: #1c1c1c;
+    --surface-hover: #1c1c1c;
+    --border: #2a2a2a;
     --text: #f2f1f7;
-    --muted: #92919d;
-    --accent: #a18aff;
-    --accent-soft: rgba(161,138,255,.13);
+    --muted: #8f8f8f;
+    --accent: #8b5cf6;
+    --accent-soft: #1c1c1c;
 }
 
 * {
@@ -57,7 +57,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #19191f;
+    background: #121212;
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -166,7 +166,7 @@ button:focus-visible {
     display: grid;
     place-items: center;
     background: var(--surface);
-    border: 2px solid #45414f;
+    border: 2px solid #2a2a2a;
     padding: 3px;
     overflow: hidden;
 }
@@ -201,7 +201,7 @@ button:focus-visible {
 
 .feed-divider {
     height: 7px;
-    background: #202027;
+    background: #121212;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
@@ -369,8 +369,8 @@ button:focus-visible {
     justify-content: space-around;
     gap: 4px;
 
-    background: #25252d;
-    border: 1px solid #383842;
+    background: #1c1c1c;
+    border: 1px solid #2a2a2a;
     border-radius: 19px;
 
     box-shadow: 0 8px 30px rgba(0,0,0,.25);
@@ -414,7 +414,7 @@ button:focus-visible {
 
     border-radius: 14px;
     background: var(--accent);
-    color: #19151f;
+    color: #121212;
 }
 
 .create-button svg {
@@ -477,7 +477,7 @@ button:focus-visible {
 /* CARREGAMENTO INICIAL */
 
 html.meru-loading {
-    background: #19191f;
+    background: #121212;
 }
 
 html.meru-loading body {
@@ -495,8 +495,8 @@ html:not(.meru-loading) body {
 ========================================= */
 
 .post-card {
-    background: #222229;
-    border: 1px solid #383842;
+    background: #1c1c1c;
+    border: 1px solid #2a2a2a;
     border-radius: 17px;
     padding: 16px;
     margin-bottom: 15px;
@@ -517,8 +517,8 @@ html:not(.meru-loading) body {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: rgba(161, 138, 255, .17);
-    color: #b7a5ff;
+    background: #1c1c1c;
+    color: #8b5cf6;
     font-weight: 700;
     font-size: 15px;
 }
@@ -538,7 +538,7 @@ html:not(.meru-loading) body {
 
 .post-author-username,
 .post-date {
-    color: #92919d;
+    color: #8f8f8f;
     font-size: 11px;
 }
 
@@ -562,8 +562,8 @@ html:not(.meru-loading) body {
 }
 
 .post-mention {
-    color: #b5a2ff;
-    background: rgba(161, 138, 255, .13);
+    color: #8b5cf6;
+    background: #1c1c1c;
     border-radius: 4px;
     padding: 1px 3px;
 }
@@ -580,7 +580,7 @@ html:not(.meru-loading) body {
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 10px;
-    background: #19191f;
+    background: #121212;
 }
 
 .post-image-gallery:has(.post-image:only-child) {
@@ -595,8 +595,8 @@ html:not(.meru-loading) body {
 
 .group-post-label {
     display: inline-block;
-    color: #b5a2ff;
-    background: rgba(161, 138, 255, .13);
+    color: #8b5cf6;
+    background: #1c1c1c;
     padding: 5px 8px;
     border-radius: 6px;
     font-size: 9px;
@@ -614,7 +614,7 @@ html:not(.meru-loading) body {
 .group-post-link {
     display: inline-block;
     margin-top: 13px;
-    color: #b5a2ff;
+    color: #8b5cf6;
     font-size: 13px;
     font-weight: 650;
     text-decoration: none;
@@ -627,7 +627,7 @@ html:not(.meru-loading) body {
 .feed-error {
     padding: 25px 15px;
     text-align: center;
-    color: #92919d;
+    color: #8f8f8f;
 }
 
 .feed-error h3 {
@@ -691,7 +691,7 @@ html:not(.meru-loading) body {
 }
 
 .post-action-comment {
-    color: #aaa8b5;
+    color: #8f8f8f;
 }
 
 .post-action-share {
@@ -723,8 +723,8 @@ html:not(.meru-loading) body {
     z-index: 15;
     width: 190px;
     padding: 6px;
-    background: #303039;
-    border: 1px solid #444450;
+    background: #2a2a2a;
+    border: 1px solid #2a2a2a;
     border-radius: 11px;
     box-shadow: 0 8px 25px rgba(0,0,0,.35);
 }
@@ -863,7 +863,7 @@ html:not(.meru-loading) body {
     border: 1px solid var(--border);
     border-radius: 10px;
     outline: none;
-    background: #19191f;
+    background: #121212;
     color: var(--text);
     font: inherit;
     font-size: 12px;
@@ -882,7 +882,7 @@ html:not(.meru-loading) body {
     padding: 0 13px;
     border-radius: 9px;
     background: var(--accent);
-    color: #19151f;
+    color: #121212;
     font-size: 11px;
     font-weight: 700;
 }
@@ -903,9 +903,9 @@ html:not(.meru-loading) body {
     pointer-events: none;
     max-width: calc(100% - 35px);
     padding: 11px 17px;
-    border: 1px solid #45414f;
+    border: 1px solid #2a2a2a;
     border-radius: 11px;
-    background: #303039;
+    background: #2a2a2a;
     color: var(--text);
     font-size: 12px;
     text-align: center;
@@ -939,9 +939,9 @@ html:not(.meru-loading) body {
     width: 100%;
     max-width: 340px;
     padding: 23px;
-    border: 1px solid #393541;
+    border: 1px solid #2a2a2a;
     border-radius: 18px;
-    background: #222229;
+    background: #1c1c1c;
     box-shadow: 0 15px 50px rgba(0,0,0,.5);
     animation: confirmAppear .25s ease;
 }
@@ -966,7 +966,7 @@ html:not(.meru-loading) body {
 }
 
 .meru-confirm-text {
-    color: #92919d;
+    color: #8f8f8f;
     font-size: 13px;
     line-height: 1.6;
 }
@@ -986,13 +986,13 @@ html:not(.meru-loading) body {
 }
 
 .meru-confirm-cancel {
-    background: #303039;
+    background: #2a2a2a;
     color: #d6d4df;
 }
 
 .meru-confirm-delete {
     background: #ff6b91;
-    color: #19191f;
+    color: #121212;
 }
 
 @keyframes confirmFade {
@@ -1019,7 +1019,7 @@ html:not(.meru-loading) body {
 :root { --meru-ease:cubic-bezier(.2,.75,.25,1); }
 button,a,.friend-item,.post-card,.conversation-item,.notification-card { transition:transform .2s var(--meru-ease),background .2s ease,border-color .2s ease,opacity .2s ease; }
 button:active { transform:scale(.965); }
-input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--accent,#a18aff)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#a18aff) 18%,transparent)!important; }
+input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--accent,#8b5cf6)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#8b5cf6) 18%,transparent)!important; }
 .card,.post-card,.group-card,.post-composer,.conversation-item { border-radius:18px; }
 
 .header { background:rgba(25,25,31,.88); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); }
@@ -1028,7 +1028,7 @@ input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--a
 .friend-avatar { box-shadow:0 5px 18px #0003; transition:transform .22s var(--meru-ease),border-color .2s; }
 .friend-item:active .friend-avatar { transform:scale(.94); }
 .posts { gap:15px; }
-.post-card { border:1px solid rgba(255,255,255,.055); background:linear-gradient(145deg,#25242d,#1e1d25); }
+.post-card { border:1px solid rgba(255,255,255,.055); background:#000000; }
 .feed-divider { opacity:.55; }
 
 
@@ -1043,7 +1043,7 @@ input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--a
     padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
     display: flex; flex-direction: column;
     overflow: hidden;
-    background: #1b1b22;
+    background: #121212;
     border: 1px solid rgba(255,255,255,.08);
     border-bottom: 0;
     border-radius: 24px 24px 0 0;
@@ -1056,11 +1056,11 @@ input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--a
     border-bottom: 1px solid rgba(255,255,255,.07);
     touch-action: pan-y; cursor: grab;
 }
-.comments-sheet-handle { position:absolute; top:0; left:50%; width:38px; height:4px; border-radius:8px; background:#777681; transform:translateX(-50%); }
+.comments-sheet-handle { position:absolute; top:0; left:50%; width:38px; height:4px; border-radius:8px; background:#8f8f8f; transform:translateX(-50%); }
 .comments-sheet-title { color:#f5f3fb; font-size:14px; font-weight:700; }
 .comments-sheet-close { position:absolute; right:0; top:5px; width:32px; height:32px; border-radius:50%; color:#fff; background:rgba(255,255,255,.09); font-size:25px; line-height:1; }
 .comments-panel.sheet-open .comments-list { flex:1; min-height:0; max-height:none; overflow-y:auto; overscroll-behavior:contain; padding:13px 2px; }
-.comments-panel.sheet-open .comment-form { flex:0 0 auto; padding-top:10px; background:#1b1b22; }
-.comments-panel.sheet-open .comment-input { background:#25252e; }
+.comments-panel.sheet-open .comment-form { flex:0 0 auto; padding-top:10px; background:#121212; }
+.comments-panel.sheet-open .comment-input { background:#1c1c1c; }
 @keyframes comments-sheet-in { from { transform:translateY(35px); opacity:.7; } to { transform:translateY(0); opacity:1; } }
 @media (prefers-reduced-motion: reduce) { .comments-panel.sheet-open { animation:none; } }

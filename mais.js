@@ -1,9 +1,9 @@
 (() => {
   const css = document.createElement("style");
   css.textContent = `.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:6px;flex:none}.ic:only-child{margin:0}
-  button{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid #a18aff;outline-offset:2px}button:disabled{opacity:.45}
+  button{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid #8b5cf6;outline-offset:2px}button:disabled{opacity:.45}
   nav button,#sair,#trocar{min-height:48px}
-  #contas{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}#contas button{padding:8px 14px;border:1.5px solid #a18aff;border-radius:999px;background:#a18aff22;color:inherit}
+  #contas{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}#contas button{padding:8px 14px;border:1.5px solid #8b5cf6;border-radius:999px;background:#262626;color:inherit}
   @keyframes cai{to{transform:translateY(110vh) rotate(540deg)}}`;
   document.head.append(css);
 
@@ -65,16 +65,16 @@
     fundo.append(folha); document.body.append(fundo);
   }
   css.textContent += `.tc-fundo{position:fixed;inset:0;z-index:99990;background:#0009;display:flex;align-items:flex-end}
-  .tc{width:100%;max-height:70vh;overflow:auto;background:#222229;color:#f2f1f7;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
-  .tc button{border:0;background:#2b2b34;color:inherit;font:inherit;padding:10px 12px;min-height:52px;flex:none}
-  .tc .tc-conta{display:flex;align-items:center;gap:12px;text-align:left}.tc-texto{flex:1;display:flex;flex-direction:column}.tc-texto small{color:#92919d}
+  .tc{width:100%;max-height:70vh;overflow:auto;background:#1c1c1c;color:#f2f1f7;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+  .tc button{border:0;background:#1c1c1c;color:inherit;font:inherit;padding:10px 12px;min-height:52px;flex:none}
+  .tc .tc-conta{display:flex;align-items:center;gap:12px;text-align:left}.tc-texto{flex:1;display:flex;flex-direction:column}.tc-texto small{color:#8f8f8f}
   .tc-foto{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#8b5cf6;display:grid;place-items:center}.tc-foto img{width:100%;height:100%;object-fit:cover}
   .tc-n{min-width:24px;padding:3px 7px;border-radius:99px;background:#8b5cf6;color:#fff;font-size:12px;font-weight:800;text-align:center}
   .tc .tc-acao{border:1.5px solid #8b5cf6;font-weight:700}`;
 
   // segredos
   const chuva = (s, n = 40) => { for (let i = 0; i < n; i++) { const e = document.createElement("div"); e.textContent = s;
-    e.style.cssText = `position:fixed;top:-40px;left:${Math.random() * 100}vw;z-index:99999;pointer-events:none;color:#a18aff;font:800 ${18 + Math.random() * 26}px sans-serif;animation:cai ${2 + Math.random() * 2}s ${Math.random()}s linear forwards`;
+    e.style.cssText = `position:fixed;top:-40px;left:${Math.random() * 100}vw;z-index:99999;pointer-events:none;color:#8b5cf6;font:800 ${18 + Math.random() * 26}px sans-serif;animation:cai ${2 + Math.random() * 2}s ${Math.random()}s linear forwards`;
     document.body.append(e); setTimeout(() => e.remove(), 6000); } };
   let toques = 0, ultimo = 0, segura;
   document.addEventListener("click", e => {

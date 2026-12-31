@@ -968,17 +968,6 @@ function criarInteracoes(card, post, id) {
     commentsPanel._closeSheet = fecharComentarios;
     closeComments.addEventListener("click", fecharComentarios);
 
-    let inicioArraste = null;
-    commentsHeader.addEventListener("pointerdown", event => {
-        inicioArraste = event.clientY;
-        commentsHeader.setPointerCapture?.(event.pointerId);
-    });
-    commentsHeader.addEventListener("pointerup", event => {
-        if (inicioArraste !== null && event.clientY - inicioArraste > 55) fecharComentarios();
-        inicioArraste = null;
-    });
-    commentsHeader.addEventListener("pointercancel", () => { inicioArraste = null; });
-
     let unsubscribeComments = null;
     let respondendo = null;
     const chip = criarElemento("button", "c-para");

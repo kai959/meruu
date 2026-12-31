@@ -268,7 +268,7 @@ const contar = async q => {
         } catch (erro) {
             const a = document.createElement("div");
             a.textContent = "Erro ao carregar os números: " + erro.code;
-            a.style.cssText = "position:fixed;z-index:9999;left:12px;right:12px;bottom:90px;padding:12px;border-radius:12px;background:#6d28d9;color:#fff;text-align:center";
+            a.style.cssText = "position:fixed;z-index:9999;left:12px;right:12px;bottom:90px;padding:12px;border-radius:12px;background:#8b5cf6;color:#fff;text-align:center";
             document.body.append(a);
             setTimeout(() => a.remove(), 6000);
             throw erro;

@@ -1,16 +1,16 @@
 :root {
-    --background: #19191f;
-    --surface: #222229;
-    --border: #303039;
+    --background: #121212;
+    --surface: #1c1c1c;
+    --border: #2a2a2a;
     --text: #f2f1f7;
-    --muted: #92919d;
-    --accent: #a18aff;
-    --accent-soft: rgba(161, 138, 255, .13);
+    --muted: #8f8f8f;
+    --accent: #8b5cf6;
+    --accent-soft: #1c1c1c;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
     min-height: 100vh; color: var(--text); font-family: 'DM Sans', sans-serif;
-    background: radial-gradient(circle at top, rgba(161,138,255,.18), transparent 320px), var(--background);
+    background: none, var(--background);
 }
 header, main { max-width: 480px; margin: auto; }
 header { display: flex; align-items: center; gap: 12px; padding: 16px 19px; }
@@ -45,8 +45,8 @@ input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px
 
 #criar {
     padding: 15px; border: 0; border-radius: 14px; cursor: pointer;
-    font: inherit; font-weight: 700; color: #19151f;
-    background: linear-gradient(135deg, #b5a2ff, #8b6cff);
+    font: inherit; font-weight: 700; color: #121212;
+    background: #8b5cf6;
     box-shadow: 0 8px 22px rgba(139,108,255,.3);
 }
 #criar:active { transform: scale(.97); }
@@ -65,5 +65,5 @@ input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px
 :root { --meru-ease:cubic-bezier(.2,.75,.25,1); }
 button,a,.friend-item,.post-card,.conversation-item,.notification-card { transition:transform .2s var(--meru-ease),background .2s ease,border-color .2s ease,opacity .2s ease; }
 button:active { transform:scale(.965); }
-input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--accent,#a18aff)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#a18aff) 18%,transparent)!important; }
+input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--accent,#8b5cf6)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#8b5cf6) 18%,transparent)!important; }
 .card,.post-card,.group-card,.post-composer,.conversation-item { border-radius:18px; }

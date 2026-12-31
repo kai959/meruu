@@ -23,5 +23,5 @@
 :root { --meru-ease:cubic-bezier(.2,.75,.25,1); }
 button,a,.friend-item,.post-card,.conversation-item,.notification-card { transition:transform .2s var(--meru-ease),background .2s ease,border-color .2s ease,opacity .2s ease; }
 button:active { transform:scale(.965); }
-input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--accent,#a18aff)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#a18aff) 18%,transparent)!important; }
+input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--accent,#8b5cf6)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#8b5cf6) 18%,transparent)!important; }
 .card,.post-card,.group-card,.post-composer,.conversation-item { border-radius:18px; }

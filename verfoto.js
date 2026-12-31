@@ -8,7 +8,7 @@ window.verFoto = function (url, trocar) {
   const botao = (texto, acao) => {
     const b = document.createElement("button");
     b.textContent = texto;
-    b.style.cssText = "padding:12px 28px;border:0;border-radius:14px;background:#1d1d21;color:#fff;font:700 14px sans-serif";
+    b.style.cssText = "padding:12px 28px;border:0;border-radius:14px;background:#121212;color:#fff;font:700 14px sans-serif";
     b.onclick = e => { e.stopPropagation(); tela.remove(); acao && acao(); };
     return b;
   };

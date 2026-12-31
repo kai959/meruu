@@ -34,7 +34,7 @@
       video.loop = video.playsInline = true;
       video.preload = "metadata";
       video.onclick = () => video.paused ? video.play().catch(() => {}) : video.pause();
-      video.ontimeupdate = () => barra.style.width = (video.currentTime / video.duration * 100 || 0) + "%";
+      video.ontimeupdate = () => pagina.classList.contains("arrastando") || video.seeking || (barra.style.width = (video.currentTime / video.duration * 100 || 0) + "%");
       if (post.title) info.append(el("strong", "", post.title));
       if (post.text) info.append(el("p", "", post.text));
       const ver = el("button", "", "Curtidas e comentários");

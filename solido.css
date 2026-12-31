@@ -1,0 +1,8 @@
+html:root,html body{background:#000}
+html body .header{background:radial-gradient(120% 340px at 50% -80px,#7a55f01f,transparent 65%),#0c0a17}
+html body .chat-header,html body .chat-screen-header,html body .profile-header{background:#000}
+html body .add-friend-button,html body .text-button,html body .feed-filter{background:#1c1c1c;color:#fff;border-color:#2a2a2a}
+/* curtida nos scrolls: só o coração ganha cor */
+html body .tela-cheia .post-card .post-action.liked{background:none!important;box-shadow:none}
+html body .tela-cheia .post-card .post-action.liked,html body .tela-cheia .post-card .post-action.liked *:not(svg):not(svg *){color:#fff!important}
+html body .tela-cheia .post-card .post-action.liked svg,html body .tela-cheia .post-card .post-action.liked svg *{color:#8b5cf6!important;fill:#8b5cf6!important}

@@ -1,0 +1,26 @@
+/* botão da página atual fica branco */
+html body .bottom-navigation .nav-button.active{background:#fff;color:#000000;animation:aba-pop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes aba-pop{from{transform:scale(.6)}}
+
+/* menu do botão de filtro */
+.f-ancora{position:relative}
+.f-menu{position:absolute;right:0;top:100%;z-index:50;min-width:170px;padding:6px;border-radius:18px;background:#1c1c1c;border:1px solid #262626;box-shadow:0 16px 36px -8px #000c;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.9);transform-origin:top right;transition:.2s cubic-bezier(.2,.75,.25,1)}
+.f-menu.aberto{opacity:1;visibility:visible;transform:none}
+.f-menu button{display:block;width:100%;padding:12px 14px;border:0;border-radius:12px;background:none;color:#f6f3ff;text-align:left;font-weight:600}
+.f-menu button.ativa{background:#fff;color:#000000}
+
+/* página Posts: sem scrolls */
+body.pg-posts #posts .post-card:has(video){display:none!important}
+body.pg-posts[data-filtro="posts"] #posts .group-post-card,
+body.pg-posts[data-filtro="grupos"] #posts .post-card:not(.group-post-card){display:none!important}
+body.pg-posts .main-content{animation:pg-entra .35s ease}
+
+/* página Scrolls: tela cheia com a barra embaixo */
+body.pg-scrolls{overflow:hidden;background:#000000}
+body.pg-scrolls #posts.tela-cheia{bottom:calc(72px + env(safe-area-inset-bottom))!important;animation:pg-entra .35s ease}
+body.pg-scrolls .bottom-navigation{z-index:9100}
+body.pg-scrolls.comments-sheet-visible .bottom-navigation{display:none}
+body.pg-scrolls .tela-cheia.so-videos:not(:has(video))::after{content:"Nenhum scroll ainda";position:absolute;inset:0;display:grid;place-items:center;color:#8f8f8f}
+@keyframes pg-entra{from{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){.nav-button.active,.pg-posts .main-content,#posts{animation:none!important}.f-menu{transition:none}}

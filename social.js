@@ -11,19 +11,19 @@ const botao = (texto, acao, classe) => Object.assign(el("button", classe, texto)
 document.head.append(el("style", "", `
 .oculto{display:none!important}
 .s-fundo{position:fixed;inset:0;z-index:9800;background:#000a;display:flex;align-items:flex-end}
-.s-folha{width:100%;max-height:75%;overflow:auto;box-sizing:border-box;padding:14px 14px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#17151f;color:#fff}
-.s-folha button{display:block;width:100%;margin:6px 0;padding:14px;border:0;border-radius:14px;background:#242130;color:#fff;font-weight:600}
-.s-folha textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;background:#242130;color:#fff;border:0}
+.s-folha{width:100%;max-height:75%;overflow:auto;box-sizing:border-box;padding:14px 14px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#121212;color:#fff}
+.s-folha button{display:block;width:100%;margin:6px 0;padding:14px;border:0;border-radius:14px;background:#1c1c1c;color:#fff;font-weight:600}
+.s-folha textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;background:#1c1c1c;color:#fff;border:0}
 .s-folha .perigo{color:#f87171}
 .s-abas{display:flex;gap:8px;margin:8px 0 14px}
-.s-abas button{flex:1;padding:10px;border:0;border-radius:20px;background:#242130;color:#aaa8b5;font-weight:700}
+.s-abas button{flex:1;padding:10px;border:0;border-radius:20px;background:#1c1c1c;color:#8f8f8f;font-weight:700}
 .s-abas button.ativa{background:#8b5cf6;color:#fff}
 .s-opcoes{border:0;background:none;color:inherit;font-size:22px;padding:4px 10px}
 .post-card-header .s-opcoes{margin-left:6px}`));
 
 function aviso(texto) {
   const a = el("div", "", texto);
-  a.style.cssText = "position:fixed;z-index:9999;left:16px;right:16px;bottom:100px;padding:13px;border-radius:14px;background:#2a2438;color:#fff;text-align:center";
+  a.style.cssText = "position:fixed;z-index:9999;left:16px;right:16px;bottom:100px;padding:13px;border-radius:14px;background:#1c1c1c;color:#fff;text-align:center";
   document.body.append(a);
   setTimeout(() => a.remove(), 2600);
 }
@@ -92,17 +92,37 @@ document.addEventListener("click", e => {
     botao("Bloquear pessoa", () => bloquear(uid), "perigo"));
 });
 
-function abasDoFeed() {
-  const posts = document.getElementById("posts");
-  if (!posts) return;
-  const abas = el("div", "s-abas");
-  [["todos", "Para você"], ["seguindo", "Seguindo"]].forEach(([id, nome]) => abas.append(botao(nome, e => {
-    aba = id;
-    [...abas.children].forEach(x => x.classList.toggle("ativa", x === e.currentTarget));
-    aplicar();
-  }, id === aba ? "ativa" : "")));
-  posts.before(abas);
+function menuFiltro(botaoFiltro, opcoes, atual, escolher) {
+  if (!botaoFiltro) return;
+  const menu = el("div", "f-menu");
+  const fechar = () => menu.classList.remove("aberto");
+  opcoes.forEach(([id, nome]) => menu.append(botao(nome, e => {
+    [...menu.children].forEach(x => x.classList.toggle("ativa", x === e.currentTarget));
+    fechar();
+    escolher(id, nome);
+  }, id === atual ? "ativa" : "")));
+  botaoFiltro.parentElement.classList.add("f-ancora");
+  botaoFiltro.after(menu);
+  botaoFiltro.addEventListener("click", e => { e.stopPropagation(); menu.classList.toggle("aberto"); });
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) fechar(); });
 }
+function animarLista() {
+  document.getElementById("posts")?.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.75,.25,1)" });
+}
+function filtros() {
+  const posts = document.getElementById("filtro-posts");
+  if (posts) menuFiltro(posts, [["tudo", "Tudo"], ["posts", "Só posts"], ["grupos", "Só grupos"]], "tudo", (id, nome) => {
+    document.body.dataset.filtro = id;
+    document.getElementById("filtro-nome").textContent = nome;
+    animarLista();
+  });
+  else menuFiltro(document.querySelector(".feed-filter"), [["todos", "Para você"], ["seguindo", "Seguindo"]], aba, id => {
+    aba = id;
+    aplicar();
+    animarLista();
+  });
+}
+filtros();
 
 function perfilProprio() {
   const grade = document.getElementById("grade");
@@ -122,7 +142,7 @@ function perfilProprio() {
       const item = botao("", () => p.videoUrl
         ? abrirPlayer(docs.filter(x => x?.exists()).map(x => ({ ...x.data(), id: x.id })), d.id)
         : location.href = "Meru.html#post-" + d.id);
-      item.style.cssText = "aspect-ratio:1;padding:0;border:0;overflow:hidden;background:#242130;color:#fff";
+      item.style.cssText = "aspect-ratio:1;padding:0;border:0;overflow:hidden;background:#1c1c1c;color:#fff";
       if (p.videoUrl || p.imageUrls?.length) {
         const midia = el(p.videoUrl ? "video" : "img");
         midia.src = p.videoUrl ? p.videoUrl + "#t=0.1" : p.imageUrls[0];
@@ -142,9 +162,9 @@ function perfilProprio() {
 async function telaBloqueados() {
   document.getElementById("menu")?.classList.remove("aberto");
   const tela = el("div");
-  tela.style.cssText = "position:fixed;inset:0;z-index:9700;overflow:auto;background:#000;color:#fff;padding:16px";
+  tela.className = "bl-tela";
   const voltar = botao("‹ Voltar", () => tela.remove());
-  voltar.style.cssText = "border:0;background:none;color:#fff;font-size:17px;padding:8px 0";
+  voltar.className = "bl-voltar";
   const aviso = el("p", "", "Carregando...");
   tela.append(voltar, el("h2", "", "Pessoas bloqueadas"), aviso);
   document.body.append(tela);
@@ -155,18 +175,19 @@ async function telaBloqueados() {
     const pessoas = await Promise.all(ids.map(async uid => ({ uid, ...(await getDoc(doc(db, "publicUsers", uid))).data() })));
     if (!pessoas.length) return vazio();
     aviso.remove();
+    tela.classList.add("com-lista");
     let restam = pessoas.length;
     for (const p of pessoas) {
       const linha = el("div");
-      linha.style.cssText = "display:flex;align-items:center;gap:12px;padding:12px 0";
+      linha.className = "bl-linha";
       const foto = el(p.photoURL ? "img" : "span");
-      foto.style.cssText = "width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:#1d1d21;display:grid;place-items:center";
+      foto.className = "bl-foto";
       if (p.photoURL) foto.src = p.photoURL;
       else foto.textContent = (p.displayName || "?").charAt(0).toUpperCase();
       const nomes = el("div");
-      nomes.style.cssText = "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis";
+      nomes.className = "bl-nomes";
       const arroba = el("small", "", p.username ? "@" + p.username.replace(/^@/, "") : "");
-      arroba.style.cssText = "display:block;color:#8b8b93";
+      arroba.className = "bl-arroba";
       nomes.append(el("strong", "", p.displayName || "Usuário"), arroba);
       const tirar = botao("Desbloquear", async () => {
         tirar.disabled = true;
@@ -182,6 +203,7 @@ async function telaBloqueados() {
         }
       });
       tirar.style.cssText = "flex:none;border:0;border-radius:12px;padding:10px 14px;background:#fafafa;color:#000;font-weight:700";
+      tirar.className = "bl-tirar";
       linha.append(foto, nomes, tirar);
       tela.append(linha);
     }
@@ -204,7 +226,7 @@ function perfilAlheio() {
 onAuthStateChanged(getAuth(app), user => {
   if (!user || eu) return;
   eu = user;
-  abasDoFeed(); perfilProprio(); perfilAlheio();
+  perfilProprio(); perfilAlheio();
   onSnapshot(doc(db, "users", eu.uid), d => {
     salvos = new Set(d.data()?.salvos || []);
     bloqueados = new Set(d.data()?.blockedUsers || []);

@@ -54,7 +54,7 @@ pedido.onsuccess = () => {
     const busca = pedido.result.transaction("videos").objectStore("videos").get("pending-scroll");
     busca.onsuccess = () => {
         arquivo = busca.result;
-        if (!arquivo) return location.replace("publicações.html");
+        if (!arquivo) return location.replace("publicacoes.html");
         video.addEventListener("loadedmetadata", pronto, { once: true });
         video.src = URL.createObjectURL(arquivo);
     };

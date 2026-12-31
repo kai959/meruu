@@ -19,14 +19,14 @@ document.head.append(el("style", "", `
 .verified-badge,.typing-indicator[hidden]{display:none!important}
 .m-selos{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}
 .a-fundo{position:fixed;inset:0;z-index:99000;background:#000b;display:flex;align-items:flex-end}
-.a-folha{width:100%;max-height:85%;overflow:auto;box-sizing:border-box;padding:16px;border-radius:26px 26px 0 0;background:#17151f;color:#fff}
-.a-folha button,.a-folha input{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:13px;border:0;border-radius:14px;background:#242130;color:#fff}
-.a-folha .item{border:1px solid #8b5cf655;border-radius:16px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
-.a-sirene{background:none;border:0;color:#a78bfa;width:40px;height:40px;padding:8px;margin-left:auto}`));
+.a-folha{width:100%;max-height:85%;overflow:auto;box-sizing:border-box;padding:16px;border-radius:26px 26px 0 0;background:#121212;color:#fff}
+.a-folha button,.a-folha input{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:13px;border:0;border-radius:14px;background:#1c1c1c;color:#fff}
+.a-folha .item{border:1px solid #262626;border-radius:16px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.a-sirene{background:none;border:0;color:#8b5cf6;width:40px;height:40px;padding:8px;margin-left:auto}`));
 
 function folha(titulo, ...itens) {
   const fundo = el("div", "a-fundo"), caixa = el("div", "a-folha");
-  caixa.append(el("h3", "", titulo), ...itens, botao("Fechar", () => fundo.remove()));
+  caixa.append(el("h3", "", titulo), ...itens, botao("Fechar", () => fundo.remove(), "a-fechar"));
   fundo.append(caixa);
   document.body.append(fundo);
   return fundo;
@@ -65,13 +65,13 @@ const liberar = uid => tentar(() => deleteDoc(doc(db, "moderation", uid)), "Puni
 
 function administrar(uid) {
   const itens = [botao(verificados.has(uid) ? "Remover verificado" : "Dar verificado", () => tentar(
-    () => verificados.has(uid) ? deleteDoc(doc(db, "verified", uid)) : setDoc(doc(db, "verified", uid), { em: serverTimestamp() }), "Selo atualizado."))];
+    () => verificados.has(uid) ? deleteDoc(doc(db, "verified", uid)) : setDoc(doc(db, "verified", uid), { em: serverTimestamp() }), "Selo atualizado."), "a-grad")];
   if (!admins.has(uid)) {
     const p = punidos.get(uid);
     if (p) itens.push(botao(p.banned ? "Desbanir" : "Tirar suspensão", () => liberar(uid)));
     for (const [nome, horas] of [["1 hora", 1], ["1 dia", 24], ["7 dias", 168], ["30 dias", 720]])
-      itens.push(botao("Suspender por " + nome, () => punir(uid, { banned: false, suspendedUntil: Timestamp.fromMillis(Date.now() + horas * 3600000) })));
-    itens.push(botao("Banir", () => folha("Banir esta pessoa?", botao("Sim, banir", () => punir(uid, { banned: true })))));
+      itens.push(botao("Suspender por " + nome, () => punir(uid, { banned: false, suspendedUntil: Timestamp.fromMillis(Date.now() + horas * 3600000) }), "a-meio"));
+    itens.push(botao("Banir", () => folha("Banir esta pessoa?", botao("Sim, banir", () => punir(uid, { banned: true }), "a-perigo")), "a-perigo"));
   }
   folha("Administrar", ...itens);
 }
@@ -143,9 +143,9 @@ function bloqueio(p) {
   const ate = p.suspendedUntil?.toDate();
   if (!p.banned && !(ate > new Date())) return;
   const a = el("div", "a-aviso", p.banned ? "Sua conta foi banida." : `Conta suspensa até ${ate.toLocaleString("pt-BR")}. Você não pode comentar nem conversar.`);
-  a.style.cssText = "position:fixed;z-index:98000;left:0;right:0;top:0;padding:14px;background:#6d28d9;color:#fff;text-align:center";
+  a.style.cssText = "position:fixed;z-index:98000;left:0;right:0;top:0;padding:14px;background:#8b5cf6;color:#fff;text-align:center";
   if (p.banned) {
-    a.style.cssText += ";bottom:0;display:flex;flex-direction:column;justify-content:center;gap:20px;background:#17151f";
+    a.style.cssText += ";bottom:0;display:flex;flex-direction:column;justify-content:center;gap:20px;background:#121212";
     a.append(botao("Sair da conta", () => signOut(auth)));
   }
   document.body.append(a);

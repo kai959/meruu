@@ -210,7 +210,7 @@ let imagem = null;
 let pos = { x: 0, y: 0, escala: 1, giro: 0, base: 1 };
 
 function desenhar(contexto = ctx) {
-    contexto.fillStyle = "#19191f";
+    contexto.fillStyle = "#121212";
     contexto.fillRect(0, 0, LADO, LADO);
     contexto.save();
     contexto.translate(LADO / 2 + pos.x, LADO / 2 + pos.y);
@@ -231,7 +231,7 @@ function abrirEditor(url) {
         $("editor").hidden = false;
         desenhar();
     };
-    nova.onerror = () => alert("Não foi possível abrir a imagem.");
+    nova.onerror = () => window.meruAviso("Não foi possível abrir a imagem.");
     nova.src = url;
 }
 
@@ -294,7 +294,7 @@ $("aplicar").addEventListener("click", () => {
             $("editor").hidden = true;
         } catch (error) {
             console.error(error);
-            alert("Não foi possível salvar a foto.");
+            window.meruAviso("Não foi possível salvar a foto.");
         } finally {
             $("aplicar").disabled = false;
             $("aplicar").textContent = "Aplicar";
@@ -312,7 +312,7 @@ const contar = async q => {
         } catch (erro) {
             const a = document.createElement("div");
             a.textContent = "Erro ao carregar os números: " + erro.code;
-            a.style.cssText = "position:fixed;z-index:9999;left:12px;right:12px;bottom:90px;padding:12px;border-radius:12px;background:#6d28d9;color:#fff;text-align:center";
+            a.style.cssText = "position:fixed;z-index:9999;left:12px;right:12px;bottom:90px;padding:12px;border-radius:12px;background:#8b5cf6;color:#fff;text-align:center";
             document.body.append(a);
             setTimeout(() => a.remove(), 6000);
             throw erro;

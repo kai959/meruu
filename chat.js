@@ -1240,7 +1240,7 @@ function renderizarMensagens() {
         linha.addEventListener("touchmove", () => {
             pressionando = false;
             clearTimeout(temporizador);
-        });
+        }, { passive: true });
 
         messagesContainer.appendChild(linha);
     });
@@ -3485,7 +3485,7 @@ function formatarDuracaoAudio(segundos) {
 
 function cartaoDoPost(m) {
     const el = (tag, css, txt = "") => { const e = document.createElement(tag); e.style.cssText = css; e.textContent = txt; return e; };
-    const cartao = el("div", "width:230px;max-width:100%;border-radius:18px;overflow:hidden;background:#222229;color:#f2f1f7;border:1px solid #303039;margin-bottom:6px;cursor:pointer;text-align:left");
+    const cartao = el("div", "width:230px;max-width:100%;border-radius:18px;overflow:hidden;background:#1c1c1c;color:#f2f1f7;border:1px solid #2a2a2a;margin-bottom:6px;cursor:pointer;text-align:left");
     const topo = el("div", "display:flex;align-items:center;gap:8px;padding:10px");
     const foto = el("span", "width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;background:#8b5cf6;display:grid;place-items:center", (m.postAutor || "?")[0].toUpperCase());
     if (m.postFoto) {
@@ -3513,7 +3513,7 @@ function botaoRecentes(lista) {
     botao.type = "button";
     botao.hidden = true;
     botao.setAttribute("aria-label", "Ir para as mensagens recentes");
-    botao.style.cssText = "position:absolute;right:14px;bottom:10px;width:44px;height:44px;padding:10px;border-radius:50%;border:1px solid #ffffff26;background:#2b2b34;color:#fff;box-shadow:0 4px 14px #0007";
+    botao.style.cssText = "position:absolute;right:14px;bottom:10px;width:44px;height:44px;padding:10px;border-radius:50%;border:1px solid #ffffff26;background:#1c1c1c;color:#fff;box-shadow:0 4px 14px #0007";
     botao.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
     botao.onclick = () => lista.scrollTo({ top: lista.scrollHeight, behavior: "smooth" });
     // só aparece depois de subir bastante (mais ou menos uma tela)

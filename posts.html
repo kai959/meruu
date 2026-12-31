@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="meru-loading">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0a17">
+    <title>Meru · Posts</title>
+    <link rel="stylesheet" href="meru.css">
+    <link rel="stylesheet" href="notificacoes.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="abas.css">
+<link rel="stylesheet" href="solido.css">
+</head>
+
+<body class="pg-posts">
+<script src="carregando.js"></script>
+<script src="mais.js?v=37"></script>
+
+<main class="main-content">
+    <section class="feed">
+        <div class="feed-heading">
+            <div><h2>Posts</h2><p id="filtro-nome">Tudo</p></div>
+            <button class="feed-filter" id="filtro-posts" type="button" aria-label="Filtrar posts e grupos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 7h16M7 12h10M10 17h4"/>
+                    </svg>
+                </button>
+        </div>
+        <div class="posts" id="posts"></div>
+    </section>
+</main>
+
+<nav class="bottom-navigation">
+
+    <button class="nav-button" type="button" data-page="home" aria-label="Início"
+        onclick="window.location.assign('Meru.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+    </button>
+
+    <button class="nav-button" type="button" aria-label="Explorar"
+        onclick="window.location.assign('explorar.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+        </svg>
+    </button>
+
+    <button class="nav-button" type="button" data-page="scrolls" aria-label="Scrolls"
+        onclick="window.location.assign('scrolls.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2.5" width="14" height="19" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+    </button>
+
+    <button class="nav-button create-button" type="button"
+        aria-label="Criar publicação"
+        onclick="window.location.assign('publicacoes.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+    </button>
+
+    <button class="nav-button active" aria-current="page" type="button" data-page="posts" aria-label="Posts e grupos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+    </button>
+
+    <button class="nav-button" type="button"
+        aria-label="Conversas"
+        onclick="window.location.assign('chat.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/>
+        </svg>
+    </button>
+
+    <button class="nav-button" type="button" aria-label="Perfil"
+        onclick="window.location.assign('perfil.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 1.2-1.6v-.8a1.7 1.7 0 0 0-1.2-1.6l-1-.3a6.5 6.5 0 0 0-.6-1.4l.5-.9a1.7 1.7 0 0 0-.3-2l-.6-.6a1.7 1.7 0 0 0-2-.3l-.9.5a6.5 6.5 0 0 0-1.4-.6l-.3-1A1.7 1.7 0 0 0 11.2 3h-.8a1.7 1.7 0 0 0-1.6 1.2l-.3 1a6.5 6.5 0 0 0-1.4.6l-.9-.5a1.7 1.7 0 0 0-2 .3l-.6.6a1.7 1.7 0 0 0-.3 2l.5.9a6.5 6.5 0 0 0-.6 1.4l-1 .3A1.7 1.7 0 0 0 1 12.4v.8a1.7 1.7 0 0 0 1.2 1.6l1 .3a6.5 6.5 0 0 0 .6 1.4l-.5.9a1.7 1.7 0 0 0 .3 2l.6.6a1.7 1.7 0 0 0 2 .3l.9-.5a6.5 6.5 0 0 0 1.4.6l.3 1a1.7 1.7 0 0 0 1.6 1.2h.8a1.7 1.7 0 0 0 1.6-1.2l.3-1a6.5 6.5 0 0 0 1.4-.6l.9.5a1.7 1.7 0 0 0 2-.3l.6-.6a1.7 1.7 0 0 0 .3-2l-.5-.9a6.5 6.5 0 0 0 .6-1.4z"/>
+        </svg>
+    </button>
+
+</nav>
+
+<script src="push.js"></script>
+<script type="module" src="meru.js?v=39"></script>
+<script type="module" src="notificacoes.js?v=31"></script>
+
+<script type="module" src="social.js?v=41"></script>
+<script type="module" src="selos.js"></script>
+<script src="links.js"></script>
+<script src="videos.js"></script>
+<script src="motion.js"></script>
+<script src="arrastar.js"></script>
+</body>
+</html>

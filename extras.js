@@ -126,7 +126,7 @@ export function mostrarBio(app, el, texto) {
   const lapis = document.createElement("button");
   lapis.type = "button";
   lapis.setAttribute("aria-label", "Editar bio");
-  lapis.style.cssText = "position:absolute;right:0;top:0;width:34px;height:34px;padding:8px;border:0;border-radius:50%;background:#1d1d21;color:#fff";
+  lapis.style.cssText = "position:absolute;right:0;top:0;width:34px;height:34px;padding:8px;border:0;border-radius:50%;background:#121212;color:#fff";
   lapis.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';
   lapis.onclick = () => editarBio(app, el, texto || "");
   el.append(lapis);
@@ -136,7 +136,7 @@ function editarBio(app, el, atual) {
   const fundo = document.createElement("div");
   fundo.style.cssText = "position:fixed;inset:0;z-index:9999;background:#000b;display:flex;align-items:flex-end";
   const folha = document.createElement("div");
-  folha.style.cssText = "width:100%;box-sizing:border-box;background:#121214;border-radius:24px 24px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px";
+  folha.style.cssText = "width:100%;box-sizing:border-box;background:#000000;border-radius:24px 24px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px";
   const titulo = document.createElement("strong");
   titulo.textContent = "Editar bio";
   titulo.style.fontSize = "18px";
@@ -145,7 +145,7 @@ function editarBio(app, el, atual) {
   campo.value = atual;
   campo.maxLength = 200;
   campo.placeholder = "Fale sobre você. Use @ e #";
-  campo.style.cssText = "height:130px;resize:none;padding:14px;border:1px solid #232327;border-radius:14px;background:#000;color:#fff;font:16px/1.5 inherit";
+  campo.style.cssText = "height:130px;resize:none;padding:14px;border:1px solid #1c1c1c;border-radius:14px;background:#000;color:#fff;font:16px/1.5 inherit";
   const conta = document.createElement("small");
   conta.style.cssText = "text-align:right;color:#8b8b93";
   const contar = () => conta.textContent = campo.value.length + "/200";
@@ -194,11 +194,13 @@ export function aplicarTema(id) {
 function tela(titulo) {
   const t = document.createElement("div");
   t.className = "meru-tela";
-  t.style.cssText = "position:fixed;inset:0;z-index:9999;overflow:auto;padding:20px;background:#15121f;color:#fff;text-align:center";
+  t.style.cssText = "position:fixed;inset:0;z-index:9999;overflow:auto;padding:20px;background:#121212;color:#fff;text-align:center";
   const fechar = document.createElement("button");
-  fechar.textContent = "‹ Voltar";
-  fechar.style.cssText = "display:block;border:0;background:none;color:#fff;font-size:18px";
-  fechar.onclick = () => t.remove();
+  fechar.innerHTML = window.meruX || "✕";
+  fechar.className = "x-fechar";
+  fechar.dataset.svgControlDone = "1";
+  fechar.setAttribute("aria-label", "Fechar");
+    fechar.onclick = () => t.remove();
   const h = document.createElement("h2");
   h.textContent = titulo;
   t.append(fechar, h);
@@ -212,7 +214,7 @@ export function abrirTema(id) {
     try {
       localStorage.setItem("tema_" + id, JSON.stringify({ ...lerTema(id), ...mudanca }));
       aplicarTema(id);
-    } catch { alert("Imagem grande demais."); }
+    } catch { window.meruAviso("Imagem grande demais."); }
   };
   for (const [rotulo, chave] of [["Meus balões", "meu"], ["Balões dos outros", "outro"]]) {
     const p = document.createElement("p");
@@ -258,7 +260,7 @@ export async function abrirMidias(conversa, meuUid, nome) {
   const eNome = document.createElement("strong"), arroba = document.createElement("span");
   eNome.textContent = nome;
   eNome.style.cssText = "display:block;margin-top:12px;font-size:20px;text-align:center";
-  arroba.style.cssText = "display:block;color:#a78bfa;text-align:center";
+  arroba.style.cssText = "display:block;color:#8b5cf6;text-align:center";
   t.append(foto, eNome, arroba, grade);
   if (conversa.type === "dm") {
     const outro = conversa.participants.find(u => u !== meuUid);
@@ -303,10 +305,10 @@ export function fotoNoComentario(item, comment) {
 export function ativarTelaCheia(feed) {
   const css = document.createElement("style");
   css.textContent = `
-  .tela-cheia{position:fixed!important;inset:0;z-index:9000;margin:0!important;padding:0!important;max-width:none!important;overflow-y:auto;overflow:hidden;touch-action:pan-x;scroll-behavior:auto!important;background:#0d0c12!important;display:block!important}
+  .tela-cheia{position:fixed!important;inset:0;z-index:9000;margin:0!important;padding:0!important;max-width:none!important;overflow-y:auto;overflow:hidden;touch-action:pan-x;scroll-behavior:auto!important;background:#000000!important;display:block!important}
   .tela-cheia .so-texto .post-card-text,.tela-cheia .tc-legenda.aberta{touch-action:pan-y}
   .tela-cheia.so-videos>:not(:has(video)){display:none!important}
-  .tela-cheia .post-card{position:relative;height:100%;margin:0!important;padding:0!important;border:0;border-radius:0!important;box-shadow:none;transform:none!important;background:#0d0c12;color:#fff;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+  .tela-cheia .post-card{position:relative;height:100%;margin:0!important;padding:0!important;border:0;border-radius:0!important;box-shadow:none;transform:none!important;background:#000000;color:#fff;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
   .tela-cheia .post-card *{color:#fff}
   .tela-cheia .post-card-header,.tela-cheia .scroll-title,.tela-cheia .post-card:not(.so-texto) .post-card-content>.post-card-text{display:none}
   .tela-cheia .post-card-content{position:absolute;inset:0;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:bottom .28s,padding .28s}
@@ -337,10 +339,10 @@ export function ativarTelaCheia(feed) {
   body.cheia.comments-sheet-visible .post-card-content{bottom:66%;padding:10px 12px;box-sizing:border-box}
   body.cheia.comments-sheet-visible .scroll-video{width:auto!important;max-width:100%!important;object-fit:contain;border-radius:18px}
   body.cheia.comments-sheet-visible :is(.post-action-buttons,.post-menu-area,.tc-info),body.cheia.comments-sheet-visible .fechar-cheia{display:none}
-  body .comments-panel.sheet-open{height:66%;max-height:none;padding:0 0 env(safe-area-inset-bottom);border:0;border-radius:26px 26px 0 0;background:#17151f;box-shadow:0 -1px 0 #8b5cf655}
+  body .comments-panel.sheet-open{height:66%;max-height:none;padding:0 0 env(safe-area-inset-bottom);border:0;border-radius:26px 26px 0 0;background:#121212;box-shadow:0 -1px 0 #262626}
   body .comments-panel.sheet-open:has(.comment-input:focus){height:90%}
   body .comments-sheet-header{min-height:54px;padding-top:8px;touch-action:none;border-bottom:1px solid #ffffff0f}
-  body .comments-sheet-handle{top:8px;background:#4a4658}
+  body .comments-sheet-handle{top:8px;background:#2a2a2a}
   body .comments-sheet-title{font-size:15px;font-weight:800}
   body .comments-sheet-title::after{content:".";color:#8b5cf6;font-size:22px}
   body .comments-sheet-close{right:12px;top:14px;background:#ffffff12}
@@ -350,25 +352,25 @@ export function ativarTelaCheia(feed) {
   body .comment-author-line{display:flex;align-items:center;gap:6px;margin:0 0 4px}
   body .comment-author,body .comment-username{display:none}
   body .c-nome{display:inline;font-size:13px;font-weight:700}
-  body .c-tempo,body .c-autor{display:inline;font-size:11px;color:#8f8a9e}
-  body .c-autor{color:#a78bfa;font-weight:700}
-  body .comment-text{width:fit-content;max-width:100%;box-sizing:border-box;margin:0;padding:9px 13px;border-radius:4px 16px 16px 16px;background:#242130;font-size:14px;line-height:19px;white-space:pre-wrap;overflow-wrap:anywhere}
-  body .comment-text .c-mencao{color:#a78bfa;font-weight:600}
+  body .c-tempo,body .c-autor{display:inline;font-size:11px;color:#8f8f8f}
+  body .c-autor{color:#8b5cf6;font-weight:700}
+  body .comment-text{width:fit-content;max-width:100%;box-sizing:border-box;margin:0;padding:9px 13px;border-radius:4px 16px 16px 16px;background:#1c1c1c;font-size:14px;line-height:19px;white-space:pre-wrap;overflow-wrap:anywhere}
+  body .comment-text .c-mencao{color:#8b5cf6;font-weight:600}
   body .c-acoes{display:flex;gap:18px;padding:2px 4px}
-  body .c-acoes button,.c-acoes button{border:0;background:none;padding:5px 0;color:#8f8a9e;font-size:12px;font-weight:700}
+  body .c-acoes button,.c-acoes button{border:0;background:none;padding:5px 0;color:#8f8f8f;font-size:12px;font-weight:700}
   body .c-acoes .c-apagar{color:#f87171}
   body .c-resposta{padding-left:98px}
   body .c-resposta>div[style]{left:62px;width:28px!important;height:28px!important;line-height:28px!important}
   body .c-grupo:not(.aberto){display:none}
-  body .c-ver{display:block;margin:0;padding:6px 0 6px 62px;border:0;background:none;color:#a78bfa;font-size:12px;font-weight:700}
-  body .c-para:not([hidden]){display:block;width:100%;border:0;border-radius:0;padding:8px 16px;text-align:left;background:#221d33;color:#c4b5fd;font-size:12px}
+  body .c-ver{display:block;margin:0;padding:6px 0 6px 62px;border:0;background:none;color:#8b5cf6;font-size:12px;font-weight:700}
+  body .c-para:not([hidden]){display:block;width:100%;border:0;border-radius:0;padding:8px 16px;text-align:left;background:#1c1c1c;color:#8b5cf6;font-size:12px}
   body .c-emojis{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 2px;border-top:1px solid #ffffff0f}
   body .c-emojis button{flex:1;min-width:36px;height:36px;padding:0;border:0;border-radius:18px;background:#ffffff0d;font-size:19px}
-  body .sheet-open .comment-form{display:flex;align-items:center;gap:8px;padding:8px 12px 12px;border:0;background:#17151f}
+  body .sheet-open .comment-form{display:flex;align-items:center;gap:8px;padding:8px 12px 12px;border:0;background:#121212}
   body .c-eu{display:block;flex:0 0 36px}
   body .c-eu>div{float:none!important;margin:0!important;width:36px!important;height:36px!important;line-height:36px!important}
-  body .sheet-open .comment-input{flex:1;min-width:0;height:44px;padding:0 16px;border:1px solid #ffffff14;border-radius:22px!important;background:#242130;color:#fff}
-  body .comment-form>.c-figura{order:2;flex:0 0 38px;height:38px;padding:7px;border:0;background:none;color:#c4b5fd}
+  body .sheet-open .comment-input{flex:1;min-width:0;height:44px;padding:0 16px;border:1px solid #ffffff14;border-radius:22px!important;background:#1c1c1c;color:#fff}
+  body .comment-form>.c-figura{order:2;flex:0 0 38px;height:38px;padding:7px;border:0;background:none;color:#8b5cf6}
   body .comment-send{order:3;flex:0 0 40px;height:40px;padding:10px;border:0;border-radius:50%;background:#8b5cf6;color:#fff}
   body .comment-input:placeholder-shown~.comment-send{display:none}`;
   document.head.append(css);
@@ -404,7 +406,7 @@ export function ativarTelaCheia(feed) {
       if (video) {
         const barra = document.createElement("div");
         barra.className = "tc-progresso";
-        video.addEventListener("timeupdate", () => barra.style.width = (video.currentTime / video.duration * 100 || 0) + "%");
+        video.addEventListener("timeupdate", () => c.classList.contains("arrastando") || video.seeking || (barra.style.width = (video.currentTime / video.duration * 100 || 0) + "%"));
         c.append(barra);
       }
       if (c.dataset.uid) getDoc(doc(db, "publicUsers", c.dataset.uid)).then(p => {
@@ -515,13 +517,18 @@ export function ativarTelaCheia(feed) {
     history.pushState({ cheia: true }, "");
     window.addEventListener("popstate", aoVoltar);
     seta.onclick = () => history.state?.cheia ? history.back() : sair();
-    voltar.append(seta, "Publicações");
+    voltar.append("Publicações");
     document.body.append(voltar);
     decorar();
     card.scrollIntoView({ behavior: "instant" });
     setTimeout(tocarAtual, 60);
   }
   feed.abrirCheia = abrir;
+  if ("fixo" in feed.dataset) {
+    feed.classList.add("tela-cheia", "so-videos");
+    document.body.classList.add("cheia");
+    new MutationObserver(() => { clearTimeout(espera); espera = setTimeout(tocarAtual, 150); }).observe(feed, { childList: true });
+  }
   feed.addEventListener("click", e => {
     const sheet = document.querySelector(".comments-panel.sheet-open");
     if (sheet && e.target.closest(".post-card") && e.target.closest(".post-image,.scroll-video,video")) {
@@ -547,15 +554,15 @@ export async function compartilharNoChat(post, outrosApps) {
   folha(t, "70vh");
   const el = (tag, css, txt = "") => { const e = document.createElement(tag); e.style.cssText = css; e.textContent = txt; return e; };
   const botaoCss = "width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;color:#fff;background:";
-  const msg = el("input", "width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;border:0;background:#2a2438;color:#fff");
+  const msg = el("input", "width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;border:0;background:#1c1c1c;color:#fff");
   msg.placeholder = "Escreva uma mensagem…";
-  const busca = el("input", "width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;border:0;background:#2a2438;color:#fff");
+  const busca = el("input", "width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;border:0;background:#1c1c1c;color:#fff");
   busca.type = "search";
   busca.placeholder = "Pesquisar pessoas";
   msg.maxLength = 500;
   const grade = el("div", "display:flex;flex-wrap:wrap;gap:12px");
   const enviar = el("button", botaoCss + "#8b5cf6", "Enviar");
-  const rodape = el("div", "position:sticky;bottom:0;background:#121214;padding:10px 0");
+  const rodape = el("div", "position:sticky;bottom:0;background:#000000;padding:10px 0");
   msg.style.marginBottom = "0";
   rodape.append(msg, enviar);
   rodape.hidden = true;
@@ -574,7 +581,7 @@ export async function compartilharNoChat(post, outrosApps) {
       img.src = url;
       circulo.append(img);
     }
-    const certo = el("i", "position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#8b5cf6;border:2px solid #121214;font:700 12px/20px sans-serif", "✓");
+    const certo = el("i", "position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#8b5cf6;border:2px solid #000000;font:700 12px/20px sans-serif", "✓");
     certo.hidden = true;
     circulo.append(certo);
     item.append(circulo, el("span", "display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis", nome));
@@ -661,8 +668,7 @@ function folha(t, altura) {
   t.remove = () => { fundo.remove(); fechar(); };
   fundo.onclick = () => t.remove();
   document.body.append(fundo);
-  Object.assign(t.style, { top: "auto", height: altura, boxSizing: "border-box", borderRadius: "24px 24px 0 0", background: "#121214" });
-  t.querySelector("button").textContent = "✕ Fechar";
+  Object.assign(t.style, { top: "auto", height: altura, boxSizing: "border-box", borderRadius: "24px 24px 0 0", background: "#000000" });
 }
 
 // ===== Figurinhas (salvas neste aparelho) =====
@@ -682,10 +688,10 @@ export function abrirFigurinhas(enviar) {
   mais.type = "button";
   mais.textContent = "+";
   mais.setAttribute("aria-label", "Criar figurinha");
-  mais.style.cssText = "aspect-ratio:1;border:2px dashed #9d7bff;border-radius:16px;background:none;color:#9d7bff;font-size:34px";
+  mais.style.cssText = "aspect-ratio:1;border:2px dashed #8b5cf6;border-radius:16px;background:none;color:#8b5cf6;font-size:24px;padding:0";
   mais.onclick = () => criar.click();
   const grade = document.createElement("div");
-  grade.style.cssText = "display:grid;grid-template-columns:repeat(4,1fr);gap:8px";
+  grade.style.cssText = "display:grid;grid-template-columns:repeat(5,1fr);gap:6px";
   const adicionar = f => {
     const img = document.createElement("img");
     img.src = f.url;
@@ -730,7 +736,7 @@ export function abrirFigurinhas(enviar) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = nome;
-    b.style.cssText = "flex:1;padding:11px;border:0;border-radius:999px;color:#fff;font-weight:700";
+    b.style.cssText = "flex:1;padding:7px;font-size:13px;border:0;border-radius:999px;color:#fff;font-weight:700";
     b.onclick = () => mostrar(i);
     abas.append(b);
     return b;
@@ -738,7 +744,7 @@ export function abrirFigurinhas(enviar) {
   function mostrar(i) {
     figurinhas.hidden = i !== 0;
     gifs.hidden = i !== 1;
-    botoes.forEach((b, n) => b.style.background = n === i ? "#8b5cf6" : "#2a2438");
+    botoes.forEach((b, n) => b.style.background = n === i ? "#8b5cf6" : "#1c1c1c");
     // só busca os GIFs quando a aba é aberta (poupa o limite da chave)
     if (i === 1 && !gifs.firstChild) gifs.append(blocoGifs(f => { t.remove(); enviar(f); }));
   }
@@ -753,16 +759,20 @@ export function criarFigurinha(url, criador) {
   img.onclick = e => {
     e.stopPropagation();
     const t = tela("Figurinha");
-    folha(t, "50vh");
+    folha(t, "auto");
+    t.style.maxHeight = "80vh";
     const grande = img.cloneNode();
-    grande.style.cssText = "width:140px;max-width:60%;margin:auto;display:block";
+    grande.style.cssText = "width:110px;height:110px;margin:auto;display:block";
     t.append(grande);
+    const acoes = document.createElement("div");
+    acoes.style.cssText = "display:flex;justify-content:center;gap:8px;margin-top:12px";
+    t.append(acoes);
     const botao = (texto, acao) => {
       const b = document.createElement("button");
       b.textContent = texto;
-      b.style.cssText = "display:block;margin:14px auto;width:70%;padding:14px;border:0;border-radius:20px;background:#8b5cf6;color:#fff";
+      b.style.cssText = "padding:8px 16px;border:0;border-radius:999px;background:#8b5cf6;color:#fff;font-size:13px;font-weight:700";
       b.onclick = () => acao(b);
-      t.append(b);
+      acoes.append(b);
     };
     botao("Salvar", b => { guardar({ url, criador }); b.textContent = "Salva ✓"; });
     botao("Ver criador", async () => {
@@ -797,7 +807,7 @@ document.addEventListener("input", async e => {
   if (!lista.length) return;
   caixa = document.createElement("div");
   caixa.id = "sugestoes-arroba";
-  caixa.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:100000;max-height:40vh;overflow:auto;background:#1d1d21;border-radius:16px;padding:6px";
+  caixa.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:100000;max-height:40vh;overflow:auto;background:#121212;border-radius:16px;padding:6px";
   for (const u of lista) {
     const nome = u.username.replace(/^@/, "");
     const b = document.createElement("button");

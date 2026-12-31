@@ -26,7 +26,7 @@ document.addEventListener("click", async e => {
       linha.href = "explorar.html?u=" + encodeURIComponent(p.id);
       linha.style.cssText = "display:flex;align-items:center;gap:12px;padding:10px 0;color:#fff;text-decoration:none";
       const foto = document.createElement(p.photoURL ? "img" : "span");
-      foto.style.cssText = "width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:#1d1d21;display:grid;place-items:center";
+      foto.style.cssText = "width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:#121212;display:grid;place-items:center";
       if (p.photoURL) foto.src = p.photoURL;
       else foto.textContent = (p.displayName || "?").charAt(0).toUpperCase();
       const nome = document.createElement("strong");

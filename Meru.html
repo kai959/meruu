@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0c0a17">
     <title>Meru</title>
     <link rel="stylesheet" href="meru.css">
     <link rel="stylesheet" href="notificacoes.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="abas.css">
+<link rel="stylesheet" href="solido.css">
 </head>
 
 <body>
@@ -113,12 +115,22 @@
         </svg>
     </button>
 
+    <button class="nav-button" type="button" data-page="scrolls" aria-label="Scrolls"
+        onclick="window.location.assign('scrolls.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2.5" width="14" height="19" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+    </button>
+
     <button class="nav-button create-button" type="button"
         aria-label="Criar publicação"
-        onclick="window.location.assign('publicações.html')">
+        onclick="window.location.assign('publicacoes.html')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M12 5v14M5 12h14"/>
         </svg>
+    </button>
+
+    <button class="nav-button" type="button" data-page="posts" aria-label="Posts e grupos"
+        onclick="window.location.assign('posts.html')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
     </button>
 
     <button class="nav-button" type="button"
@@ -129,7 +141,7 @@
         </svg>
     </button>
 
-    <button class="nav-button" type="button" aria-label="Configurações"
+    <button class="nav-button" type="button" aria-label="Perfil"
         onclick="window.location.assign('perfil.html')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="3"/>
@@ -147,5 +159,7 @@
 <script type="module" src="selos.js"></script>
 <script src="links.js"></script>
 <script src="videos.js"></script>
+<script src="motion.js"></script>
+<script src="arrastar.js"></script>
 </body>
 </html>

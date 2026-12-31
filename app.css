@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:wght@800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Sans:wght@800&family=Bricolage+Grotesque:wght@700;800&display=swap');
 /* visual de aplicativo, comum a todas as páginas */
 *{-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -13,13 +13,13 @@ img{-webkit-user-drag:none}
 .post-card{border-radius:22px!important;box-shadow:0 6px 24px #0003;overflow:hidden}
 .message-bubble{border-radius:20px!important;box-shadow:0 1px 3px #0002}
 .so-figurinha{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
-.citacao{border-left:3px solid #c4b5fd;background:#0003;border-radius:8px;padding:5px 9px;margin-bottom:6px;font-size:12px;max-height:44px;overflow:hidden}
+.citacao{border-left:3px solid #8b5cf6;background:#0003;border-radius:8px;padding:5px 9px;margin-bottom:6px;font-size:12px;max-height:44px;overflow:hidden}
 .citacao b{display:block}
 .message-row{touch-action:pan-y;transition:transform .15s}
 .liked,.liked *{color:#8b5cf6!important;fill:#8b5cf6!important}
 .icone{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;vertical-align:middle}
-.meru-tela{background:linear-gradient(#221a3a,#100d19)!important;animation:subir .2s ease-out}
-.meru-tela h2{margin:8px 0 18px}
+.meru-tela{background:#121212!important;animation:subir .2s ease-out}
+.meru-tela h2{margin:4px 0 10px;font-size:18px}
 .meru-tela input[type=file]{width:90%;padding:22px 10px;border:2px dashed #8b5cf6;color:#fff}
 .meru-tela input[type=file]::file-selector-button{padding:10px 16px;border:0;border-radius:12px;background:#8b5cf6;color:#fff}
 @keyframes subir{from{transform:translateY(30px);opacity:0}}
@@ -43,7 +43,7 @@ input,textarea,[contenteditable="true"] { transition:border-color .2s ease,box-s
 
 
 /* ===== MERU: novo visual ===== */
-:root:root{--background:#000;--surface:#121214;--surface-light:#1d1d21;--surface-hover:#1d1d21;--border:#232327;--text:#fafafa;--muted:#8b8b93;--secondary:#8b8b93;--accent:#9d7bff;--accent-strong:#8257ff;--accent-soft:rgba(157,123,255,.16)}
+:root:root{--background:#000;--surface:#000000;--surface-light:#121212;--surface-hover:#121212;--border:#1c1c1c;--text:#fafafa;--muted:#8b8b93;--secondary:#8b8b93;--accent:#8b5cf6;--accent-strong:#8b5cf6;--accent-soft:rgba(157,123,255,.16)}
 html:root,html body{background-color:#000;color:var(--text)}
 body,button,input,textarea{font-family:'Manrope',sans-serif}
 body .logo{font-family:'DM Sans',sans-serif}
@@ -78,9 +78,385 @@ body .profile-name{font-size:24px;font-weight:800}
 body .profile-posts-grid,body #grade{gap:2px}
 body .profile-post,body #grade .post{border-radius:0}
 body .folha>*,body .report-card,body .meru-confirm-box,body .notif-panel,body .post-menu,body .profile-menu,body .comments-panel.sheet-open,body .comments-panel.sheet-open .comment-form,body .meru-toast{background-color:var(--surface);border-color:var(--border)}
-.meru-link,.post-mention,.c-mencao{color:#9d7bff!important;font-weight:700;cursor:pointer}
+.meru-link,.post-mention,.c-mencao{color:#8b5cf6!important;font-weight:700;cursor:pointer}
 .comment-item>div[style],.post-avatar,.post-author-name,.comment-author,.tc-autor{cursor:pointer}
 
 /* sem barra de rolagem (a rolagem continua funcionando) */
 *{scrollbar-width:none!important}
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* a página rola dentro do body: assim o Android não desenha a barra dele */
+html{height:100%;overflow:hidden}
+body{height:100%;margin-top:0;margin-bottom:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto}
+
+/* ===== camada premium ===== */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:sai .18s ease both}
+::view-transition-new(root){animation:entra .26s var(--meru-motion) both}
+@keyframes sai{to{opacity:0}}
+@keyframes entra{from{opacity:0;transform:translateX(18px)}}
+body{animation:none;text-rendering:optimizeLegibility}
+.bottom-navigation{view-transition-name:barra}
+html,body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.posts:not(.tela-cheia) .post-card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.post-card:active{transform:none}
+body .nav-button svg{transition:transform .2s var(--meru-motion)}
+body .nav-button:active svg{transform:scale(.82)}
+body .nav-button.create-button{background:linear-gradient(135deg,#b49cff,#7c4dff);color:#fff;box-shadow:0 4px 16px #8257ff66}
+.conversation-item:active{background:#121212}
+input,textarea{caret-color:#8b5cf6}
+.liked svg{animation:curtir .35s var(--meru-motion)}
+@keyframes curtir{40%{transform:scale(1.35)}}
+.meru-toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:86vw;padding:12px 18px;border-radius:14px;background:#121212;border:1px solid #1c1c1c;color:#fafafa;font-size:14px;font-weight:600;box-shadow:0 10px 30px #0008;z-index:100000;pointer-events:none;animation:subir .22s ease-out}
+
+/* ===== MERU "Alvorada no monte": identidade v46 ===== */
+:root:root:root{--background:#000000;--surface:#121212;--surface-light:#1c1c1c;--surface-hover:#1c1c1c;--border:#1c1c1c;--text:#f6f3ff;--muted:#8f8f8f;--secondary:#8f8f8f;--accent:#8b5cf6;--accent-strong:#8b5cf6;--accent-soft:#1c1c1c;--sol:#ffb38a;--alvorada:linear-gradient(120deg,#8d6bff,#d98be8 55%,#ffb38a)}
+html:root,html body{background-color:var(--background)}
+html body{background-image:none,none}
+html body .header,html body .chat-header,html body .chat-screen-header,html body .profile-header,html body>header{background:#0c0a17;backdrop-filter:blur(18px);border-bottom:1px solid #a98bff1f}
+/* marca: o monte ao lado do nome */
+body .header .logo{display:flex;align-items:center;gap:8px;font-size:29px}
+body .header .logo::before{content:"";width:32px;height:28px;background:var(--alvorada);clip-path:polygon(0 100%,36% 18%,52% 48%,68% 0,100% 100%)}
+body .logo span,body .brand h1 span{color:var(--sol)}
+body h1,body h2,body .section-heading h2,body .feed-heading h2,body .page-title,body .profile-name{font-family:'Bricolage Grotesque','Manrope',sans-serif;letter-spacing:-.6px}
+body .icon-button,body .back-button{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+/* amigos */
+body .friend-avatar{width:64px;height:64px;border:0;padding:0;background-color:var(--surface);box-shadow:0 0 0 3px var(--background),0 0 0 5px var(--accent),6px -3px 18px -4px var(--sol)}
+body .friends-list{gap:18px;padding-top:8px;padding-bottom:8px}
+body .add-friend-button,body .text-button,body .feed-filter{background:var(--accent-soft);color:#8b5cf6;border:1px solid #262626;border-radius:999px}
+body .feed-divider{display:none}
+/* feed em cartões */
+body .posts:not(.tela-cheia){gap:14px;padding:0 12px}
+body .posts:not(.tela-cheia) .post-card{background:#000000;border:1px solid var(--border);border-radius:26px!important;padding:16px;box-shadow:inset 0 1px 0 #ffffff0d,0 14px 30px -18px #000}
+body .post-image,body .scroll-video{border-radius:18px;width:100%}
+body .post-card-text{line-height:1.6}
+body .post-interactions{display:flex;gap:8px;margin-top:12px}
+body .post-action{background:#ffffff0a;border-radius:999px;padding:0 14px;min-height:40px}
+body .post-action.liked{background:var(--accent-soft)}
+body .empty-posts,body .chat-empty{margin:20px 16px;padding:38px 24px;border:1px solid var(--border);border-radius:28px;background:var(--surface);text-align:center}
+/* barra flutuante */
+body .bottom-navigation{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;height:64px;padding:0 6px;background:#121212;backdrop-filter:blur(20px);border:1px solid #262626;border-radius:24px;box-shadow:0 16px 36px -10px #000c}
+body .nav-button{border-radius:16px;color:var(--muted)}
+body .nav-button.active{background:var(--accent-soft);color:#fff;height:48px}
+body .nav-button.create-button{height:48px;max-width:56px;border-radius:18px;background:var(--alvorada);color:#150d28;box-shadow:0 8px 22px -6px #d98be8}
+/* botões e campos */
+body .login-button,body .next-button,body .publish-button,body .comment-send,body .google-button,body #criar,body #aplicar,body .folha #salvarConta,body .roxo,body .create-group-button{min-height:52px;border:0;border-radius:18px;background:#8b5cf6;color:#121212;font-weight:800;box-shadow:0 10px 24px -12px #8b5cf6}
+body .google-button{background:var(--surface-light);color:var(--text);box-shadow:none}
+body .explore-search,body .search-box,body .chat-search,body .comment-input,body .chat-message-input,body .input-wrapper input,body .step input,body .username-wrapper,body .post-composer .mention-editor{background-color:var(--surface);border:1px solid var(--border);border-radius:18px}
+/* entrar e cadastro */
+body .brand-symbol{background:var(--alvorada);color:#150d28;border-radius:22px;box-shadow:0 14px 34px -10px #a98bff}
+body .login-card,body .container>.card,body .post-composer,body .group-card,body main>.card{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:22px}
+body .progress-fill{background:#8b5cf6}
+/* conversas */
+body .conversation-item{margin:6px 12px;border:1px solid var(--border);border-radius:22px;background:var(--surface)}
+body .message-bubble{background:var(--surface-light)}
+body .own-message .message-bubble{background:#8b5cf6;color:#fff;border-radius:22px 22px 6px 22px!important}
+body .chat-send-button{background:#8b5cf6;color:#121212}
+/* perfil */
+body .profile-banner,body #banner{border-radius:0 0 32px 32px;background-color:var(--surface-light)}
+body .profile-avatar,body #avatar{border:4px solid var(--background);box-shadow:0 0 0 2px var(--accent),8px -4px 24px -6px var(--sol)}
+body .profile-stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:10px}
+body .profile-posts-grid,body #grade{gap:6px;padding:0 8px}
+body .profile-post,body #grade .post{border-radius:16px;overflow:hidden}
+body .meru-toast{background:var(--surface-light)}
+
+/* ===== v47: menu do perfil e tamanhos menores ===== */
+html body #menuBotao{font-size:24px;font-weight:800}
+html body #menu{background:#05040bb3;backdrop-filter:blur(4px)}
+html body #menu nav{top:auto;left:0;right:0;width:100%;max-width:520px;max-height:85%;overflow:auto;margin:0 auto;padding:10px 14px calc(16px + env(safe-area-inset-bottom));gap:6px;background:#121212;border:1px solid #262626;border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+html body #menu.aberto nav{transform:none}
+html body #menu nav::before{content:"";flex:none;width:40px;height:4px;margin:0 auto 8px;border-radius:4px;background:#4a4470}
+html body #menu nav button{display:flex;align-items:center;gap:12px;flex:none;min-height:50px;padding:7px 12px;border:1px solid var(--border);border-radius:16px;background:#1c1c1c;color:var(--text);font-size:14px;font-weight:700;text-align:left}
+html body #menu nav button::before{content:"";flex:none;width:34px;height:34px;border-radius:11px;background:var(--accent);-webkit-mask:var(--i) center/34px no-repeat;mask:var(--i) center/34px no-repeat;transform:scale(.56)}
+html body #menu nav button::after{content:"›";margin-left:auto;color:var(--muted);font-size:20px}
+html body #menu nav #sair{margin-top:8px;background:#ff6b7a14;border-color:#ff6b7a40;color:#ff8591}
+html body #menu nav #sair::before{background:#ff8591}
+/* mais compacto */
+html body .bottom-navigation{left:18px;right:18px;height:54px;border-radius:20px;bottom:calc(8px + env(safe-area-inset-bottom));padding:0 5px}
+html body .bottom-navigation .nav-button{min-height:40px;height:40px;border-radius:13px}
+html body .bottom-navigation .nav-button svg{width:20px;height:20px}
+html body .bottom-navigation .create-button{max-width:46px}
+html body .login-button,html body .next-button,html body .publish-button,html body .google-button,html body #criar,html body #aplicar,html body .folha #salvarConta,html body .roxo,html body .create-group-button{min-height:44px;border-radius:14px;font-size:14px}
+html body .icon-button,html body .back-button{width:34px;height:34px;border-radius:12px}
+html body .icon-button svg{width:19px;height:19px}
+html body .post-action{min-height:34px;padding:0 11px;font-size:13px}
+html body .add-friend-button,html body .text-button,html body .feed-filter{font-size:12px}
+html body .folha button{padding:11px}
+#menu nav #editar-senha{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+#menu nav #editar-email{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v12H4z M4 7l8 6 8-6'/%3E%3C/svg%3E")}
+#menu nav #trocar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h15l-4-4 M20 16H5l4 4'/%3E%3C/svg%3E")}
+#menu nav #sair{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5v16h5 M14 8l4 4-4 4 M18 12H9'/%3E%3C/svg%3E")}
+#menu nav .a-entrar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'/%3E%3C/svg%3E")}
+#menu nav button:not([id]):not(.a-entrar){--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18 M6 6l12 12'/%3E%3C/svg%3E")}
+
+/* ===== v48: minimalista, com degradê só nas ações principais ===== */
+html body{background-image:none}
+html body .posts:not(.tela-cheia){gap:10px}
+html body .posts:not(.tela-cheia) .post-card{background:var(--surface);border-color:transparent;box-shadow:none;border-radius:20px!important;padding:12px}
+html body .posts:not(.tela-cheia) .post-image{max-height:340px;object-fit:cover}
+html body .post-card-text{font-size:14px;line-height:1.5}
+html body .post-action{background:none;padding:0 8px}
+html body .friend-avatar{width:58px;height:58px;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--accent)}
+html body .conversation-item{background:none;border-color:transparent;margin:2px 8px}
+html body .profile-stat{background:none;border:0}
+html body .profile-avatar,html body #avatar{box-shadow:0 0 0 2px var(--accent)}
+/* janelas: mesmo estilo */
+html body .s-fundo,html body .a-fundo,html body .tc-fundo,html body .folha{background:#05040bb8;backdrop-filter:blur(4px)}
+html body .s-folha,html body .a-folha,html body .tc,html body .folha>*{max-width:520px;margin:auto auto 0;background:#121212;color:var(--text);border:1px solid #262626;border-radius:26px 26px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));animation:subir .25s ease-out}
+html body .s-folha::before,html body .a-folha::before,html body .tc::before,html body .folha>*::before{content:"";flex:none;display:block;width:38px;height:4px;margin:0 auto 12px;border-radius:4px;background:#4a4470}
+html body .a-folha h3,html body .tc h3,html body .s-folha h3,html body .folha h2{margin:0 0 12px;font:800 18px 'Bricolage Grotesque',sans-serif;text-align:center}
+html body .s-folha button,html body .a-folha button,html body .tc button,html body .folha button{min-height:44px;margin:4px 0;padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-light);color:var(--text);font-size:14px;font-weight:700}
+html body .a-folha input,html body .folha input,html body .s-folha textarea{margin:4px 0;padding:13px 14px;background:#000000;color:var(--text);border:1px solid var(--border);border-radius:14px}
+html body .a-folha button.a-grad,html body .a-folha input+button,html body .folha #salvarConta,html body .tc button.tc-acao:first-of-type,html body .tc .tc-conta+button.tc-acao{background:#8b5cf6;border:0;color:#121212}
+html body .a-folha button.a-meio{display:inline-block;width:calc(50% - 4px);margin-right:8px}
+html body .a-folha button.a-meio:nth-of-type(odd){margin-right:0}
+html body .a-folha button.a-perigo,html body .s-folha .perigo{background:#ff6b7a14;border-color:#ff6b7a40;color:#ff8591}
+html body .a-folha button.a-fechar,html body .folha #cancelarConta{background:none;border:0;color:var(--muted)}
+html body .tc .tc-conta{background:none;border-color:var(--border)}
+html body .tc button.tc-acao{border:1px solid var(--border)}
+html body .tc-foto{width:40px;height:40px;background:#8b5cf6;color:#121212}
+/* pessoas bloqueadas */
+.bl-tela{position:fixed;inset:0;z-index:9700;overflow:auto;background:var(--background);color:var(--text);padding:14px 16px 30px;animation:entra .25s ease-out}
+.bl-tela h2{margin:14px 0 16px;font-size:24px}
+.bl-tela>p{margin-top:60px;text-align:center;color:var(--muted)}
+.bl-voltar{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:12px;font-size:13px}
+.bl-linha{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;background:var(--surface);border-radius:18px}
+.bl-foto{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;background:var(--surface-light);display:grid;place-items:center;font-weight:800}
+.bl-nomes{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.bl-arroba{display:block;color:var(--muted)}
+.bl-tirar{flex:none;border:0;min-height:34px;padding:0 14px;border-radius:12px;background:#8b5cf6;color:#121212;font-size:12px;font-weight:800}
+
+/* ===== v49: movimento sutil e controles SVG compactos ===== */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior:smooth }
+  body > header, body > main, body > .container, body > .login-container,
+  body > .workspace, body > .chat-page, body > .profile-page {
+    animation: meruPageIn .34s cubic-bezier(.2,.75,.25,1) both;
+  }
+  @keyframes meruPageIn {
+    from { opacity:0; transform:translateY(7px) }
+    to { opacity:1; transform:translateY(0) }
+  }
+  button, a, [role="button"], .post-card, .conversation-item, .friend-item,
+  .profile-post, .search-result, .notif-item {
+    transition: transform .18s ease, opacity .18s ease, background-color .18s ease,
+                border-color .18s ease, filter .18s ease;
+  }
+  button:active, [role="button"]:active { transform:scale(.965) }
+  .s-fundo, .a-fundo, .tc-fundo, .modal, .modal-overlay, .overlay,
+  .profile-viewer, #profile-viewer, #menu, .folha {
+    animation: meruOverlayIn .2s ease both;
+  }
+  @keyframes meruOverlayIn { from {opacity:0} to {opacity:1} }
+  .s-folha, .a-folha, .tc, .folha > *, .modal-content, .modal-box,
+  .profile-viewer-content, #profile-viewer > * {
+    animation: meruWindowIn .26s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes meruWindowIn {
+    from { opacity:0; transform:translateY(14px) scale(.985) }
+    to { opacity:1; transform:translateY(0) scale(1) }
+  }
+  .post-card, .conversation-item, .search-result { animation: meruItemIn .25s ease both }
+  @keyframes meruItemIn { from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:none} }
+}
+button.svg-close-control, button.svg-back-control, a.svg-back-control {
+  display:inline-grid; place-items:center; line-height:0; font-size:0;
+  min-width:34px; min-height:34px; width:34px; height:34px; padding:0;
+  border-radius:11px;
+}
+.svg-close-control svg, .svg-back-control svg { width:18px; height:18px; display:block; }
+.svg-close-control { background:rgba(255,255,255,.045); }
+.svg-back-control { background:rgba(255,255,255,.035); }
+@media (max-width:600px) {
+  html body .header, html body .chat-header { min-height:58px; height:58px; }
+  html body .back-button, html body .icon-button,
+  html body .chat-back-button, html body .chat-options-button {
+    width:34px; height:34px;
+  }
+  html body .page-title { font-size:22px; }
+  html body .search-box { height:48px; }
+  html body .s-folha, html body .a-folha, html body .tc,
+  html body .folha > * { padding-left:14px; padding-right:14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+/* ===== Meru v50 — acabamento visual transversal ===== */
+:root {
+  --meru-bg:#121212;
+  --meru-surface:#1c1c1c;
+  --meru-surface-2:#1c1c1c;
+  --meru-line:rgba(255,255,255,.075);
+  --meru-text:#f2f1f7;
+  --meru-muted:#8f8f8f;
+  --meru-accent:#8b5cf6;
+  --meru-accent-wash:#1c1c1c;
+  --meru-shadow:0 12px 34px rgba(0,0,0,.22);
+  --meru-radius:16px;
+}
+html { background:var(--meru-bg); }
+body {
+  font-family:'DM Sans',Manrope,system-ui,sans-serif;
+  color:var(--meru-text);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button, input, textarea, select { font-family:inherit; }
+button { -webkit-tap-highlight-color:transparent; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]),
+textarea, select, [contenteditable="true"] {
+  color:var(--meru-text);
+  caret-color:var(--meru-accent);
+}
+input::placeholder, textarea::placeholder { color:#777682; opacity:1; }
+input:focus-visible, textarea:focus-visible, select:focus-visible,
+[contenteditable="true"]:focus-visible {
+  outline:0;
+  border-color:#1c1c1c!important;
+  box-shadow:0 0 0 3px #1c1c1c;
+}
+button:focus-visible, a:focus-visible {
+  outline:2px solid #1c1c1c;
+  outline-offset:3px;
+}
+/* Superfícies mais consistentes sem alterar a estrutura das telas */
+.post-card, .message-bubble, .conversation-item, .search-result,
+.result-item, .history-item, .notif-item, .friend-item, .profile-card,
+.settings-card, .setting-item, .group-card, .upload-card {
+  transition:background-color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.post-card { border:1px solid var(--meru-line); box-shadow:0 8px 28px rgba(0,0,0,.16); }
+.conversation-item { border:1px solid transparent; }
+.conversation-item:active, .result-item:active { background:rgba(255,255,255,.035); }
+.chat-search, .search-box {
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.chat-search:focus-within, .search-box:focus-within {
+  box-shadow:0 0 0 3px #1c1c1c;
+}
+.header, .chat-header {
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.icon-button, .back-button, .chat-back-button, .chat-options-button {
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.icon-button:active, .back-button:active, .chat-back-button:active,
+.chat-options-button:active { background:var(--meru-accent-wash); color:var(--meru-accent); }
+.avatar, .chat-avatar, .friend-avatar, .result-avatar, #avatar {
+  box-shadow:0 0 0 1px rgba(255,255,255,.07);
+}
+button:not(.svg-close-control):not(.svg-back-control):not([class*="text"]):not([class*="icon"]):not([class*="back"]) {
+  transition:filter .18s ease,transform .18s ease,background-color .18s ease;
+}
+button:disabled { opacity:.48; cursor:not-allowed; }
+/* Janelas, folhas e menus com profundidade discreta */
+.modal, .modal-content, .modal-box, .sheet, .menu-popup, .folha > *,
+#menu nav, .profile-viewer-content, .s-folha, .a-folha {
+  box-shadow:var(--meru-shadow);
+  border-color:var(--meru-line);
+}
+.modal-content, .modal-box, .sheet, .folha > * {
+  background-image:none;
+}
+/* Tipografia e espaçamento: refinamento leve, sem reestruturar componentes */
+h1,h2,h3 { letter-spacing:-.025em; text-wrap:pretty; }
+small, .muted, .page-description { letter-spacing:.005em; }
+img { -webkit-user-drag:none; }
+::selection { background:#1c1c1c; color:#fff; }
+@media (max-width:600px) {
+  body { font-size:14px; }
+  .post-card { border-radius:18px!important; }
+  .chat-avatar { width:50px; height:50px; }
+  .conversation-item { gap:11px; padding-top:9px; padding-bottom:9px; }
+  .header, .chat-header { padding-left:14px; padding-right:14px; }
+  main { scroll-margin-top:68px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .icon-button:hover, .back-button:hover, .chat-back-button:hover,
+  .chat-options-button:hover { background:rgba(255,255,255,.055); }
+  .post-card:hover { box-shadow:0 12px 32px rgba(0,0,0,.22); }
+}
+
+/* ===== v51 — animações progressivas, com desaceleração natural ===== */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --meru-ease-out:cubic-bezier(.16,1,.3,1);
+    --meru-ease-inout:cubic-bezier(.65,0,.35,1);
+    --meru-motion-fast:180ms;
+    --meru-motion-base:320ms;
+    --meru-motion-slow:460ms;
+  }
+  /* Mantém a troca de página aprovada, agora com curva mais orgânica. */
+  body > header, body > main, body > .container, body > .login-container,
+  body > .workspace, body > .chat-page, body > .profile-page {
+    animation:meruPageIn var(--meru-motion-slow) var(--meru-ease-out) both;
+    will-change:opacity,transform;
+  }
+  @keyframes meruPageIn {
+    0% { opacity:0; transform:translate3d(0,11px,0) scale(.996); }
+    65% { opacity:1; transform:translate3d(0,-1px,0) scale(1); }
+    100% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+  }
+  /* Janelas surgem em duas etapas: fundo primeiro, painel depois. */
+  .modal, .modal-overlay, .overlay, .s-fundo, .a-fundo, .tc-fundo,
+  .profile-viewer, #profile-viewer, .folha {
+    animation:meruBackdropIn 260ms var(--meru-ease-out) both;
+  }
+  @keyframes meruBackdropIn {
+    from { opacity:0; backdrop-filter:blur(0); }
+    to { opacity:1; backdrop-filter:blur(8px); }
+  }
+  .modal-content, .modal-box, .sheet, .s-folha, .a-folha, .tc,
+  .folha > *, .menu-popup, .profile-viewer-content, #profile-viewer > * {
+    transform-origin:50% 100%;
+    animation:meruPanelIn 420ms var(--meru-ease-out) both;
+    will-change:opacity,transform;
+  }
+  @keyframes meruPanelIn {
+    0% { opacity:0; transform:translate3d(0,18px,0) scale(.975); }
+    70% { opacity:1; transform:translate3d(0,-2px,0) scale(1.003); }
+    100% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+  }
+  /* Entradas em sequência curta, sem atrasar a interação. */
+  .post-card, .conversation-item, .search-result, .notif-item,
+  .friend-item, .settings-card, .group-card {
+    animation:meruStaggerIn 360ms var(--meru-ease-out) both;
+  }
+  .post-card:nth-child(2), .conversation-item:nth-child(2),
+  .search-result:nth-child(2), .notif-item:nth-child(2),
+  .friend-item:nth-child(2) { animation-delay:35ms; }
+  .post-card:nth-child(3), .conversation-item:nth-child(3),
+  .search-result:nth-child(3), .notif-item:nth-child(3),
+  .friend-item:nth-child(3) { animation-delay:65ms; }
+  .post-card:nth-child(4), .conversation-item:nth-child(4),
+  .search-result:nth-child(4), .notif-item:nth-child(4),
+  .friend-item:nth-child(4) { animation-delay:95ms; }
+  @keyframes meruStaggerIn {
+    from { opacity:0; transform:translate3d(0,9px,0); }
+    to { opacity:1; transform:translate3d(0,0,0); }
+  }
+  /* Botões respondem com suavidade, sem saltos bruscos. */
+  button, a, [role="button"] {
+    transition:
+      transform 220ms var(--meru-ease-out),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 260ms var(--meru-ease-out),
+      opacity 180ms ease;
+  }
+  button:active, [role="button"]:active { transform:scale(.965); }
+  .svg-close-control, .svg-back-control {
+    transition:transform 220ms var(--meru-ease-out),background-color 220ms ease,color 220ms ease;
+  }
+  .svg-close-control:active, .svg-back-control:active { transform:scale(.91); }
+  /* Imagens e avatares carregam com fade leve, sem interferir no layout. */
+  img:not([src=""]) { animation:meruImageIn 380ms ease both; }
+  @keyframes meruImageIn { from {opacity:.55} to {opacity:1} }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card, .conversation-item, .search-result, .notif-item,
+  .friend-item, .settings-card, .group-card { animation:none!important; }
+}

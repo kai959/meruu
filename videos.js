@@ -1,27 +1,52 @@
 (() => {
   document.head.append(Object.assign(document.createElement("style"), { textContent: `
   .barra-toque{display:none}
-  .tela-cheia .barra-toque{display:block;position:absolute;left:0;right:0;bottom:0;height:26px;z-index:4;padding:0;border:0;background:linear-gradient(#fff4,#fff4) bottom/100% 3px no-repeat;touch-action:none;transform:none!important}
-  .tela-cheia .post-card .tc-progresso{height:4px;pointer-events:none;z-index:5}
-  .tela-cheia .post-card.arrastando .tc-progresso{height:8px}
+  .tela-cheia .barra-toque,#player .barra-toque{display:block;position:absolute;left:0;right:0;bottom:0;width:100%!important;max-width:none!important;height:34px;box-sizing:border-box;z-index:4;margin:0;padding:0;border:0;background:none;touch-action:none;transform:none!important}
+  .barra-toque::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#444;z-index:-1}
+  .tela-cheia .post-card .tc-progresso,#player .pl-barra{height:4px;pointer-events:none;z-index:5;transition:none!important}
+  .tela-cheia .post-card.arrastando .tc-progresso,#player .arrastando .pl-barra{height:9px}
+  .tela-cheia .tc-info{padding-bottom:40px}
+  #player .pl-info{bottom:40px}
+  .selo-tempo{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:6;padding:8px 14px;border-radius:999px;background:#000;color:#fff;font:700 15px sans-serif;white-space:nowrap;pointer-events:none}
   video{-webkit-touch-callout:none;user-select:none}
   #selo-2x{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:100000;padding:8px 16px;border-radius:999px;background:#000b;color:#fff;font:700 13px sans-serif;pointer-events:none}` }));
 
   // barra de progresso arrastável
+  const relogio = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+  function duracao(v) {
+    if (isFinite(v.duration)) return v.duration;
+    return v.seekable.length && isFinite(v.seekable.end(0)) ? v.seekable.end(0) : 0;
+  }
   function montar() {
-    document.querySelectorAll(".post-card > .tc-progresso").forEach(barra => {
+    document.querySelectorAll(".post-card > .tc-progresso, #player section > .pl-barra").forEach(barra => {
       const card = barra.parentElement, video = card.querySelector("video");
       if (!video || card.querySelector(":scope > .barra-toque")) return;
       const toque = document.createElement("button");
       toque.type = "button";
       toque.className = "barra-toque";
       toque.setAttribute("aria-label", "Avançar ou voltar o vídeo");
-      let ponto = null, tocava = false;
+      let ponto = null, tocava = false, selo;
+      // vídeo gravado sem duração: descobre o tamanho na primeira vez
+      const descobrir = () => {
+        if (video.duration !== Infinity) return;
+        video.addEventListener("durationchange", () => mostrar(), { once: true });
+        video.currentTime = 1e7;
+      };
+      const alvo = () => Math.min(ponto * duracao(video), Math.max(0, duracao(video) - 0.05));
+      function mostrar() {
+        if (ponto === null) return;
+        barra.style.width = ponto * 100 + "%";
+        const d = duracao(video);
+        selo.textContent = d ? relogio(ponto * d) + " / " + relogio(d) : "...";
+        if (d && !video.seeking) video.currentTime = alvo();
+      }
+      const seguir = () => {
+        if (ponto !== null && Math.abs(video.currentTime - alvo()) > 0.1) video.currentTime = alvo();
+      };
       const posicao = e => {
         const r = toque.getBoundingClientRect();
         ponto = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        barra.style.width = ponto * 100 + "%";
-        if (video.duration) video.currentTime = ponto * video.duration;
+        mostrar();
       };
       toque.onpointerdown = e => {
         e.stopPropagation();
@@ -29,15 +54,30 @@
         video.pause();
         toque.setPointerCapture(e.pointerId);
         card.classList.add("arrastando");
+        selo = Object.assign(document.createElement("div"), { className: "selo-tempo" });
+        card.append(selo);
+        video.addEventListener("seeked", seguir);
+        descobrir();
         posicao(e);
       };
       toque.onpointermove = e => { if (ponto !== null) posicao(e); };
-      toque.onpointerup = toque.onpointercancel = () => {
+      const largar = e => {
         if (ponto === null) return;
+        if (e.type === "pointerup") posicao(e);
+        // vai exatamente para onde o dedo soltou e só então volta a tocar
+        const fim = () => {
+          if (tocava) video.play().catch(() => {});
+        };
+        if (duracao(video)) {
+          video.addEventListener("seeked", fim, { once: true });
+          video.currentTime = alvo();
+        } else fim();
+        video.removeEventListener("seeked", seguir);
         ponto = null;
         card.classList.remove("arrastando");
-        if (tocava) video.play().catch(() => {});
+        selo.remove();
       };
+      toque.onpointerup = toque.onpointercancel = largar;
       toque.onclick = e => e.stopPropagation();
       card.append(toque);
     });
