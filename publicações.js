@@ -898,6 +898,7 @@ async function startCamera() {
             audio: true
         });
 
+        elements.camera.onplaying = () => elements.camera.classList.add("pronta");
         elements.camera.srcObject = cameraStream;
         elements.cameraMessage.hidden = true;
 
@@ -929,6 +930,7 @@ function stopCamera() {
 
     if (elements.camera) {
         elements.camera.srcObject = null;
+        elements.camera.classList.remove("pronta");
     }
 
     isPaused = false;
@@ -1116,3 +1118,6 @@ async function initializePage() {
 }
 
 initializePage();
+
+/* FILTROS DA CÂMERA (o editor já abre com o escolhido) */
+window.montarFiltros($("camera-filtros"), elements.camera);

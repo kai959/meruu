@@ -96,7 +96,7 @@ function mostrarPosts(posts) {
             item.append(criar("p", "", post.groupName || post.text || ""));
         }
 
-        item.addEventListener("click", () => abrir(post));
+        item.addEventListener("click", () => post.videoUrl ? abrirPlayer(posts, post.id) : abrir(post));
         return item;
     }));
 }
@@ -371,7 +371,7 @@ onAuthStateChanged(auth, async user => {
         resultado => {
             contarCurtidas(resultado.docs.map(d => d.id));
             mostrarPosts(resultado.docs
-                .map(d => d.data())
+                .map(d => ({ ...d.data(), id: d.id }))
                 .sort((a, b) => (b.createdAt?.toMillis() ?? Date.now()) - (a.createdAt?.toMillis() ?? Date.now())));
         },
         error => {

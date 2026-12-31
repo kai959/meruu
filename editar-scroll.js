@@ -13,27 +13,8 @@ const $ = id => document.getElementById(id);
 const video = $("video");
 let user, arquivo, filtro = "";
 
-// prévia em CSS e efeito equivalente no Cloudinary
-const FILTROS = [
-    ["Original", "none", ""],
-    ["P&B", "grayscale(1)", "e_grayscale"],
-    ["Vivo", "saturate(1.5)", "e_saturation:50"],
-    ["Contraste", "contrast(1.3)", "e_contrast:30"],
-    ["Claro", "brightness(1.2)", "e_brightness:20"],
-    ["Suave", "saturate(.6)", "e_saturation:-40"]
-];
-for (const [nome, css, efeito] of FILTROS) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = nome;
-    b.setAttribute("aria-pressed", !efeito);
-    b.onclick = () => {
-        filtro = efeito;
-        video.style.filter = css;
-        [...$("filtros").children].forEach(x => x.setAttribute("aria-pressed", x === b));
-    };
-    $("filtros").append(b);
-}
+// filtro escolhido na câmera já vem marcado
+window.montarFiltros($("filtros"), video, efeito => filtro = efeito);
 
 /* CORTE */
 const inicio = $("inicio"), fim = $("fim");

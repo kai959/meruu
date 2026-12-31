@@ -376,7 +376,7 @@ async function carregarPosts(uid) {
             } else {
                 el.append(criar("span", "profile-post-text", p.groupName || p.text || ""));
             }
-            el.addEventListener("click", () => location.href = urlDoPost(p.id));
+            el.addEventListener("click", () => p.videoUrl ? abrirPlayer(posts, p.id) : location.href = urlDoPost(p.id));
             return el;
         }));
         if (!posts.length) grade.append(criar("p", "profile-empty-posts", "Nenhuma publicação ainda."));

@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="publicações.css">
+    <link rel="stylesheet" href="publicações.css?v=42">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -30,10 +30,10 @@
     <!-- SCROLLS -->
 
     <section class="scrolls-screen" id="scrolls-screen">
-        <video class="camera-video" id="camera-video" autoplay muted playsinline></video>
+        <video class="camera-video" id="camera-video" autoplay muted playsinline poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAAAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></video>
         <div class="camera-overlay"></div>
 
-        <div class="camera-message" id="camera-message">
+        <div class="camera-message" id="camera-message" hidden>
             <div class="camera-icon">▣</div>
             <h2>Preparando sua câmera</h2>
             <p>Permita o acesso à câmera para criar seus Scrolls.</p>
@@ -43,6 +43,8 @@
             <span class="recording-dot"></span>
             <span id="recording-status">Gravando</span>
         </div>
+
+        <div class="camera-filtros" id="camera-filtros"></div>
 
         <div class="camera-controls">
             <button class="gallery-button" id="gallery-button" aria-label="Abrir galeria">
@@ -148,6 +150,7 @@
 </div>
 
 <script src="push.js"></script>
-<script type="module" src="publicações.js"></script>
+<script src="filtros.js"></script>
+<script type="module" src="publicações.js?v=42"></script>
 </body>
 </html>

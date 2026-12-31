@@ -636,3 +636,13 @@ input:focus,textarea:focus,[contenteditable="true"]:focus { border-color:var(--a
 .publish-button { border-radius:15px; box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 22%,transparent); }
 .mode-button { transition:transform .2s var(--meru-ease),background .2s ease; }
 .mode-button.active { box-shadow:0 5px 18px color-mix(in srgb,var(--accent) 20%,transparent); }
+
+/* preto até a câmera carregar */
+.scrolls-screen,.camera-video{background:#000}
+.camera-video{opacity:0;transition:opacity .2s}
+.camera-video.pronta{opacity:1}
+.camera-filtros{position:absolute;left:0;right:0;bottom:195px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:0 16px}
+.camera-filtros button{flex:none;padding:8px 14px;border:0;border-radius:999px;background:#0008;color:#fff;font:600 12px "DM Sans",sans-serif}
+.camera-filtros button[aria-pressed="true"]{background:#8b5cf6}
+@media (max-height:650px){.camera-filtros{bottom:165px}}
+#carregando{background:#000!important}

@@ -820,7 +820,7 @@ document.addEventListener("focusout", () => setTimeout(() => {
 }, 200));
 
 // ===== GIFs (GIPHY) =====
-const CHAVE_GIPHY = "0fyA8SCJhYsvgbYJmQ2h4hUR8sQmEgkU"; // cole aqui sua chave de developers.giphy.com
+const CHAVE_GIPHY = ""; // cole aqui sua chave de developers.giphy.com
 function blocoGifs(escolher) {
   const caixa = document.createElement("div");
   caixa.innerHTML = '<input type="search" placeholder="Buscar GIFs" style="width:100%;padding:10px;margin-bottom:8px"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:32vh;overflow:auto"></div><small>Powered by GIPHY</small>';

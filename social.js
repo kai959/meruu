@@ -119,7 +119,9 @@ function perfilProprio() {
     const docs = await Promise.all([...salvos].reverse().map(id => getDoc(doc(db, "posts", id)).catch(() => null)));
     lista.replaceChildren(...docs.filter(d => d?.exists()).map(d => {
       const p = d.data();
-      const item = botao("", () => location.href = "Meru.html#post-" + d.id);
+      const item = botao("", () => p.videoUrl
+        ? abrirPlayer(docs.filter(x => x?.exists()).map(x => ({ ...x.data(), id: x.id })), d.id)
+        : location.href = "Meru.html#post-" + d.id);
       item.style.cssText = "aspect-ratio:1;padding:0;border:0;overflow:hidden;background:#242130;color:#fff";
       if (p.videoUrl || p.imageUrls?.length) {
         const midia = el(p.videoUrl ? "video" : "img");
