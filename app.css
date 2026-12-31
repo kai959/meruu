@@ -80,3 +80,7 @@ body .profile-post,body #grade .post{border-radius:0}
 body .folha>*,body .report-card,body .meru-confirm-box,body .notif-panel,body .post-menu,body .profile-menu,body .comments-panel.sheet-open,body .comments-panel.sheet-open .comment-form,body .meru-toast{background-color:var(--surface);border-color:var(--border)}
 .meru-link,.post-mention,.c-mencao{color:#9d7bff!important;font-weight:700;cursor:pointer}
 .comment-item>div[style],.post-avatar,.post-author-name,.comment-author,.tc-autor{cursor:pointer}
+
+/* sem barra de rolagem (a rolagem continua funcionando) */
+*{scrollbar-width:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
